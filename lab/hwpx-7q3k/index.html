@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>한글 파일 만들기 시험</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<style>
+:root{--text:#17171b;--sub:#4a4d58;--muted:#8a8e9b;--line:#e5e7ec;--accent:#5a6d9c;--tint:#eef1f7;--bg:#f6f7f9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif}
+main{max-width:720px;margin:0 auto;padding:24px 16px 60px}
+h1{font-size:22px;margin:0 0 4px}
+.sub{color:var(--sub);margin:0 0 18px}
+.step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.step h2{font-size:16px;margin:0 0 8px;display:flex;gap:8px;align-items:center}
+.n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:var(--tint);color:var(--accent);font-size:13px;font-weight:800}
+.hint{color:var(--sub);font-size:13.5px;margin:0 0 10px}
+textarea{width:100%;min-height:220px;border:1px solid var(--line);border-radius:10px;padding:12px;font:13.5px/1.55 ui-monospace,Menlo,monospace;resize:vertical;background:#fbfbfc}
+pre.prompt{white-space:pre-wrap;background:#fbfbfc;border:1px solid var(--line);border-radius:10px;padding:12px;font:13px/1.55 inherit;max-height:180px;overflow:auto;margin:0 0 10px}
+.btn{height:44px;border-radius:8px;border:1px solid var(--line);background:#fff;padding:0 16px;font:inherit;font-weight:700;color:var(--sub);cursor:pointer}
+.btn.main{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#status{font-size:13.5px;color:var(--sub)}
+#pages img{display:block;width:100%;background:#fff;border:1px solid var(--line);border-radius:6px;margin:10px 0;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.warn{font-size:13px;color:#8a5a00;background:#fff7e0;border-radius:8px;padding:8px 10px;margin-top:10px}
+</style></head><body><main>
+<h1>한글 파일 만들기 <small style="font-size:13px;color:var(--muted);font-weight:500">시험판 · 계획안</small></h1>
+<p class="sub">AI 채팅(제미나이·ChatGPT·Claude, 무료도 됨)에서 글만 받아 오면, 이 페이지가 학교 양식에 채워 한글 파일(hwpx)을 만듭니다. 적은 글은 이 휴대폰·PC 밖으로 나가지 않아요.</p>
+
+<section class="step"><h2><span class="n">1</span>AI 채팅에 이 요청문 붙여 넣기</h2>
+<p class="hint">「행사 이름·하고 싶은 것」만 바꿔서 보내세요. AI는 파일을 만들 필요 없이 글만 씁니다.</p>
+<pre class="prompt" id="prompt"></pre>
+<div class="row"><button class="btn" id="copy" type="button">요청문 복사</button></div></section>
+
+<section class="step"><h2><span class="n">2</span>AI 답을 통째로 붙여 넣기</h2>
+<textarea id="md" placeholder="AI가 쓴 답을 그대로 붙여 넣으세요 (제목: … 부터 붙임: … 까지)"></textarea>
+<div class="row" style="margin-top:10px"><button class="btn main" id="make" type="button" disabled>한글 파일 만들기</button><button class="btn" id="ex" type="button">예시 넣기</button><span id="status">준비 중…</span></div></section>
+
+<section class="step" id="out" hidden><h2><span class="n">3</span>미리보기 · 내려받기</h2>
+<div class="row"><a class="btn main" id="dl" style="display:inline-flex;align-items:center;text-decoration:none" download>한글 파일 내려받기</a></div>
+<p class="warn">미리보기는 이 기기 글꼴로 그린 근사치예요. 한글 프로그램에서 열면 양식 글꼴로 보입니다.</p>
+<div id="pages"></div></section>
+</main>
+<script type="module">
+const $ = s => document.querySelector(s);
+const PROMPT = `학교 계획안 내용을 써 줘. 파일은 만들지 말고, 아래 꼴의 글로만 답해 줘(코드 블록 없이).
+
+행사: [행사 이름과 하고 싶은 것을 여기에]
+
+꼴:
+제목: 20○○학년도 ○○○○ 운영 계획(안)
+부서: ○○중학교 ○○부
+# 목적
+- (명사형으로 끝맺음, 예: ~ 함양)
+# 방침
+- (~함, ~하도록 함)
+# 세부 추진 계획
+## 운영 개요
+- 행 사 명: …
+- 일　　시: …
+- 장　　소: …
+- 대　　상: …
+## 추진 일정
+| 구분 | 일정 | 내용 |
+|---|---|---|
+| … | … | … |
+## 역할 분담
+| 구분 | 담당 | 주요 역할 |
+|---|---|---|
+# 소요 예산
+- 총　　액: 금○○○원(금○○○원)
+| 품목 | 수량 | 단가(원) | 금액(원) | 구입 목적 및 용도 |
+|---|---|---|---|---|
+# 기대 효과
+- …
+붙임: … 1부
+
+규칙:
+- 날짜·장소·금액·인원·이름처럼 근거 없는 값은 지어내지 말고 ○○로 남겨 줘.
+- 날짜는 2027. 4. 21.(수), 시각은 14:00, 기간은 4. 1.(목)~4. 9.(금)처럼.
+- 표 한 칸에 두 줄을 쓰려면 <br>로 나눠 줘.
+- 필요하면 ## 절이나 ※ 참고 줄을 더해도 되고, 필요 없는 절은 빼도 돼.`;
+$('#prompt').textContent = PROMPT;
+$('#copy').onclick = async () => { try { await navigator.clipboard.writeText(PROMPT); $('#copy').textContent = '복사했어요'; } catch (e) { $('#copy').textContent = '복사 실패 — 길게 눌러 복사'; } setTimeout(() => $('#copy').textContent = '요청문 복사', 1800); };
+$('#ex').onclick = async () => { $('#md').value = await (await fetch('sample.md')).text(); };
+
+const status = t => $('#status').textContent = t;
+let py, rhwp;
+async function boot() {
+  const t0 = performance.now();
+  status('계산기 불러오는 중… (처음 한 번 10초쯤)');
+  const { loadPyodide } = await import('https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.mjs');
+  py = await loadPyodide({ indexURL: 'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/' });
+  py.FS.mkdirTree('/app');
+  for (const f of ['hwpx_edit', 'blocks', 'paper', 'checks', 'md2plan'])
+    py.FS.writeFile(`/app/${f}.py`, await (await fetch(`py/${f}.py`)).text());
+  py.FS.writeFile('/app/plan.hwpx', new Uint8Array(await (await fetch('plan.hwpx')).arrayBuffer()));
+  await py.runPythonAsync(`import sys; sys.path.insert(0, '/app'); import blocks, paper, md2plan, shutil, json`);
+  try {
+    const m = await import('https://cdn.jsdelivr.net/npm/@rhwp/core@0.9.1/rhwp.js');
+    await m.default({ module_or_path: 'https://cdn.jsdelivr.net/npm/@rhwp/core@0.9.1/rhwp_bg.wasm' });
+    rhwp = m;
+  } catch (e) { console.warn('미리보기 불러오기 실패', e); }
+  status(`준비됐어요 (${((performance.now() - t0) / 1000).toFixed(1)}초)`);
+  $('#make').disabled = false;
+}
+boot().catch(e => status('불러오기 실패: ' + e.message));
+
+$('#make').onclick = async () => {
+  const md = $('#md').value.trim(); if (!md) return status('AI 답을 먼저 붙여 넣어 주세요');
+  $('#make').disabled = true; status('만드는 중…');
+  const t0 = performance.now();
+  try {
+    py.globals.set('MD', md);
+    const res = JSON.parse(await py.runPythonAsync(`
+shutil.copyfile('/app/plan.hwpx', '/app/out.hwpx')
+r = blocks.cmd_arrange('/app/out.hwpx', md2plan.plan(MD))
+json.dumps({"ok": r.get("ok"), "reason": r.get("reason", "")}, ensure_ascii=False)`));
+    if (!res.ok) throw new Error(res.reason);
+    const bytes = py.FS.readFile('/app/out.hwpx');
+    const title = (md.match(/^제목\s*[:：]\s*(.+)$/m) || [, '계획안'])[1].replace(/[\\/:*?"<>|]/g, '').trim();
+    const url = URL.createObjectURL(new Blob([bytes], { type: 'application/hwp+zip' }));
+    const dl = $('#dl'); dl.href = url; dl.download = title + '.hwpx';
+    const pages = $('#pages'); pages.innerHTML = '';
+    if (rhwp) {
+      const doc = new rhwp.HwpDocument(new Uint8Array(bytes));
+      for (let i = 0; i < doc.pageCount(); i++) {
+        const img = new Image();
+        img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(doc.renderPageSvg(i));
+        pages.appendChild(img);
+      }
+    } else pages.innerHTML = '<p class="hint">미리보기를 불러오지 못했어요. 파일은 내려받을 수 있습니다.</p>';
+    $('#out').hidden = false; $('#out').scrollIntoView({ behavior: 'smooth' });
+    status(`다 됐어요 (${((performance.now() - t0) / 1000).toFixed(1)}초)`);
+  } catch (e) { status('만들지 못했어요: ' + e.message); console.error(e); }
+  $('#make').disabled = false;
+};
+</script></body></html>
