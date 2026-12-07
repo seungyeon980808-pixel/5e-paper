@@ -64,53 +64,75 @@
 - ○○○○ 함양
 </script>
 <style>
-body{margin:0;background:#f3f4f6;font:15px/1.7 "Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:#111}
-#bar{position:sticky;top:0;z-index:1;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 12px;background:#fff;border-bottom:1px solid #ddd;font-size:13px;color:#666}
+body{margin:0;background:#e9e9e9}
+#bar{position:sticky;top:0;z-index:1;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 12px;background:#fff;border-bottom:1px solid #ccc;font:13px/1.4 system-ui,sans-serif;color:#666}
 #bar span{flex:1;min-width:9em}
 #bar a,#bar button{font:inherit;padding:4px 10px;border:1px solid #bbb;border-radius:6px;background:#fff;color:#111;text-decoration:none;cursor:pointer}
 #bar a{background:#1f3a5f;border-color:#1f3a5f;color:#fff}
 #cp{display:none;width:100%;height:7em;font:12px monospace}
-#doc{max-width:760px;margin:12px auto;padding:28px 32px;background:#fff;box-sizing:border-box}
-.t{border:2px solid #111;padding:10px;text-align:center;font-size:21px;font-weight:700}
-.d{text-align:right;margin:6px 0 16px}
-h2{font-size:16px;margin:20px 0 6px;padding:3px 8px;background:#eef1f5;border-left:4px solid #1f3a5f}
-h3{font-size:15px;margin:10px 0 2px}
-h2::before,h3::before{content:attr(data-n) " "}
-p{margin:2px 0}.li{padding-left:1.3em;text-indent:-1.3em}.li::before{content:"○ "}
-.n{font-size:13px;color:#444}.a{margin-top:18px}.a::before{content:"붙임  "}.a+.a{margin-top:0}.a+.a::before{visibility:hidden}
-.w{overflow-x:auto}table{border-collapse:collapse;width:100%;margin:6px 0;font-size:14px}
-td,th{border:1px solid #888;padding:3px 6px;text-align:center}th{background:#f2f2f2}
+#doc{width:210mm;box-sizing:border-box;margin:12px auto;padding:25mm 20mm;background:#fff;box-shadow:0 1px 4px #0003;color:#000;font:14pt/1.6 "휴먼명조","HCR Batang","함초롬바탕",Batang,"바탕",AppleMyungjo,"Nanum Myeongjo","Noto Serif KR","Noto Serif CJK KR",serif;text-align:justify;word-break:keep-all}
+#doc p{margin:0}
+.t,.c,.s{font-family:"HY헤드라인M","HYHeadLine M","Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-weight:700}
+table,.n{font-family:"맑은 고딕","Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+.t{border-top:1mm solid #1F6FB2;border-bottom:.7mm solid #000;padding:3pt 3.4pt;min-height:36pt;box-sizing:border-box;font-size:22pt;line-height:30pt;text-align:center}
+.d{text-align:right!important;font-size:13pt;margin-bottom:20pt!important}
+.c,.s{display:flex;margin:14pt 0 3pt;line-height:1.3}.d+.c{margin-top:0}.c+.s{margin-top:15pt}
+.c b,.s b{font-weight:inherit;color:#fff;text-align:center}
+.c b{flex:0 0 32pt;background:#1F6FB2;font-size:16pt;line-height:29pt}
+.c span{flex:1;background:#EEF3FA;outline:.12mm solid #9DB4D6;outline-offset:-.12mm;font-size:18pt;line-height:29pt;padding-left:12pt}
+.s b{flex:0 0 26pt;background:#1F3864;font-size:14pt;line-height:23pt}
+.s span{width:200pt;border-bottom:.4mm solid #1F3864;font-size:15pt;line-height:23pt;padding-left:11pt}
+.i{padding-left:29pt;text-indent:-15pt}.i::before{content:"◦ "}
+.p{padding-left:26pt;text-indent:-26pt}.p::before{content:"❍ "}
+.u{padding-left:43pt;text-indent:-13pt}.u::before{content:"- "}
+.n{padding-left:44pt;text-indent:-15pt;font-size:12.5pt;line-height:1.5}
+.w{margin:2pt 0 3pt;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12pt;line-height:1.3}
+td,th{border:.12mm solid #000;height:23pt;padding:0 3.4pt;text-align:center}
+th{background:#E7EEF8;border-bottom:2.2pt double #000}
+td.L{text-align:left}
+.a{font-weight:700;white-space:pre-wrap}.a:first-of-type,.n+.a,.w+.a,.i+.a,.p+.a,.u+.a{margin-top:6pt!important}
+.a::before{content:attr(data-p)}.a::after{content:attr(data-q)}.e::after{content:"  끝.";white-space:pre}
 mark{background:#fff27a}[contenteditable]:focus{outline:2px solid #9bb7e0}
-@media(max-width:600px){#bar span{display:none}#doc{margin:0;padding:18px 14px}.t{font-size:18px}}
+@media(max-width:600px){#bar span{display:none}#doc{margin:8px auto}}
 </style>
 <div id="bar"><span>글을 눌러 바로 고칠 수 있어요</span><a id="go" target="_blank" rel="noopener">한글 파일 만들기</a><button id="cb">내용 복사</button><textarea id="cp" readonly></textarea></div>
 <div id="doc"></div>
 <script>
-const $=i=>document.getElementById(i),D=$('doc'),R='ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩ';
+const $=i=>document.getElementById(i),D=$('doc'),R='ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩ',ce=t=>document.createElement(t);
 const hl=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/&lt;br>/gi,'<br>').replace(/○+/g,'<mark>$&</mark>');
-const ed=e=>{e.contentEditable=true;return e};
-function add(t,k,x,c,n){const e=ed(document.createElement(t));e.dataset.k=k;e.className=c||'';if(n)e.dataset.n=n;e.innerHTML=hl(x);D.append(e)}
-let a=0,b=0;const L=$('md').textContent.trim().split('\n');
-for(let i=0;i<L.length;i++){const l=L[i].trim();let m;if(!l)continue;
- if(l[0]=='|'){const w=document.createElement('div'),T=document.createElement('table');w.className='w';w.dataset.k='tb';let j=0;
-  for(;i<L.length&&L[i].trim()[0]=='|';i++){const r=L[i].trim().replace(/^\||\|$/g,'').split('|');if(r.every(c=>/^[\s:-]*$/.test(c)))continue;
-   const tr=T.insertRow();r.forEach(c=>{const d=ed(document.createElement(j?'td':'th'));d.innerHTML=hl(c.trim());tr.append(d)});j++}
-  i--;w.append(T);D.append(w)}
- else if(m=l.match(/^제목:\s*(.*)/))add('div','제목: ',m[1],'t');
- else if(m=l.match(/^부서:\s*(.*)/))add('div','부서: ',m[1],'d');
- else if(m=l.match(/^##\s+(.*)/))add('h3','## ',m[1],'',++b+'.');
- else if(m=l.match(/^#\s+(.*)/)){b=0;add('h2','# ',m[1],'',R[a++]+'.')}
- else if(m=l.match(/^[-*]\s+(.*)/))add('p','- ',m[1],'li');
- else if(m=l.match(/^붙임:\s*(.*)/))m[1].split(/<br>|\s+(?=\d+\.\s)/i).forEach(x=>add('p','붙임: ',x.replace(/^\d+\.\s*/,'').replace(/[\s.]*(끝\.?)?\s*$/,''),'a'));
- else add('p','',l,l[0]=='※'?'n':'')}
+const ed=e=>{e.contentEditable=true;return e},vis=s=>[...s].reduce((a,c)=>a+(c.codePointAt(0)<8192?.55:1),0);
+function add(t,k,x,c){const e=ed(ce(t));e.dataset.k=k;e.className=c||'';e.innerHTML=hl(x);D.append(e);return e}
+function box(k,c,n,x){const e=ce('div'),b=ce('b'),s=ed(ce('span'));e.dataset.k=k;e.className=c;b.textContent=n;s.innerHTML=hl(x);e.append(b,s);D.append(e)}
+let a=0,b=0,ch='';const L=$('md').textContent.replace(/^\s*\n/,'').trimEnd().split('\n');
+for(let i=0;i<L.length;i++){const r=L[i],l=r.trim().replace(/\*\*(.+?)\*\*/g,'$1');let m;if(!l||l=='---'||l.startsWith('```'))continue;
+ if(l[0]=='|'){const w=ce('div'),T=ce('table'),G=[];w.className='w';w.dataset.k='tb';
+  for(;i<L.length&&L[i].trim()[0]=='|';i++){const c=L[i].trim().replace(/^\||\|$/g,'').split('|').map(x=>x.trim());if(c.every(x=>/^[\s:-]*$/.test(x)))continue;G.push(c)}
+  i--;const n=Math.max(...G.map(r=>r.length)),W=[];G.forEach(r=>{while(r.length<n)r.push('')});
+  for(let j=0;j<n;j++){const v=G.flatMap(r=>r[j].split(/<br>/i)).map(vis),x=Math.max(...v);W.push(Math.min(Math.max(vis(G[0][j])+1.5,Math.min(x,8)+2.5,x*.6),22))}
+  const S=W.reduce((p,q)=>p+q),lf=/금액|단가|수량/.test(G[0].join())||G.slice(1).some(r=>[...r[n-1]].length>18);
+  T.innerHTML='<colgroup>'+W.map(x=>`<col style="width:${x/S*100}%">`).join('')+'</colgroup>';
+  G.forEach((r,j)=>{const tr=T.insertRow();r.forEach((c,q)=>{const d=ed(ce(j?'td':'th'));if(j&&q==n-1&&lf)d.className='L';d.innerHTML=hl(c);tr.append(d)})});
+  w.append(T);D.append(w)}
+ else if(m=l.match(/^제목\s*[:：]\s*(.*)/))add('div','제목: ',m[1],'t');
+ else if(m=l.match(/^부서\s*[:：]\s*(.*)/))add('p','부서: ',m[1],'d');
+ else if(m=l.match(/^##\s+(.*)/))box('## ','s',++b,m[1]);
+ else if(m=l.match(/^#\s+(.*)/)){b=0;ch=m[1];box('# ','c',R[a++],[...ch].length<4&&!/ /.test(ch)?[...ch].join(' '):ch)}
+ else if(m=l.match(/^붙임\s*[:：]?\s*(.*)/))m[1].split(/<br>|\s+(?=\d+\.\s)/i).forEach(x=>add('p','붙임: ',x.replace(/^\d+[.)]\s*/,'').replace(/[\s.]*(끝\.?)?\s*$/,''),'a'));
+ else if(l[0]=='※')add('p','',l,'n');
+ else{m=l.match(/^(?:[-*•◦❍○]|\d+[.)])\s*(.+)$/);const t=m?m[1]:l,s=r.length-r.trimStart().length>1;
+  add('p',s?'  - ':m?'- ':'',t,s?'u':!b&&/목\s*적|기대\s*효과|추진\s*배경|필요성/.test(ch)?'p':'i')}}
+const A=D.querySelectorAll('.a');A.forEach((e,k)=>{const n=A.length>1;e.dataset.p=(k?'　　  ':'붙임  ')+(n?k+1+'. ':'');e.dataset.q='.'+(k==A.length-1?'  끝.':'')});
+if(!A.length){const z=[...D.querySelectorAll('[contenteditable]')].pop();z&&z.classList.add('e')}
 const tx=e=>e.innerText.trim();
 function md(){return[...D.children].map(e=>{const k=e.dataset.k;
  if(k=='tb')return[...e.querySelectorAll('tr')].map((r,j)=>'| '+[...r.cells].map(c=>tx(c).replace(/\n+/g,'<br>').replace(/\|/g,'/')).join(' | ')+' |'+(j?'':'\n|'+'---|'.repeat(r.cells.length))).join('\n');
- return(k=='# '?'\n':'')+k+tx(e).replace(/\s*\n\s*/g,' ')}).join('\n').trim()+'\n'}
+ let t=tx(e.querySelector('span')||e).replace(/\s*\n\s*/g,' ');if(k=='# ')t=t.replace(/^(\S)(?: (\S))(?: (\S))?$/,'$1$2$3');
+ return(k=='# '?'\n':'')+k+t}).join('\n').trim()+'\n'}
 function b64(s){let r='';new TextEncoder().encode(s).forEach(c=>r+=String.fromCharCode(c));return btoa(r).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
-const go=$('go'),cb=$('cb'),cp=$('cp'),up=()=>go.href='https://paper.5e.ai.kr/preview/make/#d='+b64(md());
-up();go.onclick=up;D.addEventListener('input',up);
-D.addEventListener('focusout',e=>{const t=e.target,c=/T[DH]/.test(t.tagName);t.innerHTML=hl(tx(t).replace(/\s*\n\s*/g,c?'<br>':' '))});
+const go=$('go'),cb=$('cb'),cp=$('cp'),up=()=>go.href='https://paper.5e.ai.kr/preview/make/#d='+b64(md()),fit=()=>D.style.zoom=Math.min(1,(document.documentElement.clientWidth-16)/794);
+up();fit();onresize=fit;go.onclick=up;D.addEventListener('input',up);
+D.addEventListener('focusout',e=>{const t=e.target,c=/T[DH]/.test(t.tagName);if(t.isContentEditable)t.innerHTML=hl(tx(t).replace(/\s*\n\s*/g,c?'<br>':' '))});
 cb.onclick=async()=>{const s=md();try{await navigator.clipboard.writeText(s);cb.textContent='복사됨'}
  catch(e){cp.value=s;cp.style.display='block';cp.focus();cp.select();cb.textContent=document.execCommand('copy')?'복사됨':'아래 글을 복사하세요'}};
 </script>
