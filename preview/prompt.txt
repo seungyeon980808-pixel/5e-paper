@@ -1,4 +1,4 @@
-[파이썬 실행 요청] 아래 [코드]의 MD 칸을 채워 파이썬 코드 실행 도구로 바로 실행하고, 만들어진 계획안.hwpx 파일을 내려받게 줘. 설명보다 실행이 먼저다.
+[파이썬 코드 실행 작업] 이 채팅에는 파이썬 코드 실행 도구가 있다. 아래 [코드]의 MD 칸을 채워 코드 실행 도구로 바로 실행하고, 만들어진 계획안.hwpx 파일을 내려받게 줘. 설명보다 실행이 먼저다. 이미 깔린 스킬이나 다른 hwpx 생성기는 쓰지 말고 반드시 아래 코드로 만든다(학교 양식이 이 코드에만 맞춰져 있다).
 
 [설문 답]
 - 문서 제목: {{제목}}
@@ -20,7 +20,8 @@
    - 표에 채울 줄이 없으면 그 절을 통째로 뺀다(머리 줄만 있는 표 금지).
 2. 아래 「코드」의 MD = """ 와 """ 사이(지금은 「여기에 계획안」 한 줄)를 1의 마크다운으로 바꾼다.
    코드의 나머지는 한 글자도 바꾸지 않는다. 줄이거나 다듬거나 다시 쓰지 않는다. 다른 라이브러리도 쓰지 않는다(표준 라이브러리만으로 돈다).
-3. 파이썬 코드 실행 도구로 그 코드를 그대로 실행한다. 「만듦: …계획안.hwpx」가 찍히면 그 파일을 내려받을 수 있게 링크·파일로 준다.
+3. 파이썬 코드 실행 도구로 그 코드를 그대로 실행한다. 「양식 확인 통과. 만듦: …계획안.hwpx」가 찍히면 그 파일을 내려받을 수 있게 링크·파일로 준다.
+   「양식 틀 오타」가 찍히면 코드를 옮기다 틀린 것이다. 코드를 위에서 한 글자도 바꾸지 말고 그대로 다시 실행한다. 다른 방법으로 hwpx를 만들지 않는다.
    오류가 나면 MD 칸만 다시 살펴 고치고 다시 실행한다(코드 본문은 고치지 않는다).
 4. 답 끝에 ○○로 남긴 「채울 곳」을 짧게 적는다.
 [꼴]
@@ -53,175 +54,381 @@
 
 [코드]
 ```python
-import os, zipfile
+import os, zipfile, zlib
 
 MD = """
 여기에 계획안
 """
 
+# ===== 아래는 학교 계획안 양식(바꾸지 않음) =====
+G = [
+    (('<hh:font id="" face="" type="" isEmbedded=""><hh:typeInfo familyType="" weight="" proportion="" '
+     'contrast="" strokeVariation="" armStyle="" letterform="" midline="" xHeight=""/></hh:font>'),
+     [None, None, 'TTF', '0', 'FCAT_GOTHIC', None, None, None, None, None, None, None, None]),
+    (('<hh:borderFill id="" threeD="" shadow="" centerLine="" breakCellSeparateLine=""><hh:slash type="'
+     '" Crooked="" isCounter=""/><hh:backSlash type="" Crooked="" isCounter=""/><hh:leftBorder type=""'
+     ' width="" color=""/><hh:rightBorder type="" width="" color=""/><hh:topBorder type="" width="" co'
+     'lor=""/><hh:bottomBorder type="" width="" color=""/><hh:diagonal type="" width="" color=""/></hh'
+     ':borderFill>'),
+     [None, '0', '0', 'NONE', '0', 'NONE', '0', '0', 'NONE', '0', '0', None, None, '#000000',
+      None, None, '#000000', None, None, '#000000', None, None, '#000000', 'SOLID', '0.1 mm',
+      '#000000']),
+    (('<hh:borderFill id="" threeD="" shadow="" centerLine="" breakCellSeparateLine=""><hh:slash type="'
+     '" Crooked="" isCounter=""/><hh:backSlash type="" Crooked="" isCounter=""/><hh:leftBorder type=""'
+     ' width="" color=""/><hh:rightBorder type="" width="" color=""/><hh:topBorder type="" width="" co'
+     'lor=""/><hh:bottomBorder type="" width="" color=""/><hh:diagonal type="" width="" color=""/><hc:'
+     'fillBrush><hc:winBrush faceColor="" hatchColor="" alpha=""/></hc:fillBrush></hh:borderFill>'),
+     [None, '0', '0', 'NONE', '0', 'NONE', '0', '0', 'NONE', '0', '0', 'NONE', '0.1 mm',
+      '#000000', 'NONE', '0.1 mm', '#000000', 'NONE', '0.1 mm', '#000000', 'NONE', '0.1 mm',
+      '#000000', 'SOLID', '0.1 mm', '#000000', 'none', None, '0']),
+    (('<hh:borderFill id="" threeD="" shadow="" centerLine="" breakCellSeparateLine=""><hh:slash type="'
+     '" Crooked="" isCounter=""/><hh:backSlash type="" Crooked="" isCounter=""/><hh:leftBorder type=""'
+     ' width="" color=""/><hh:rightBorder type="" width="" color=""/><hh:topBorder type="" width="" co'
+     'lor=""/><hh:bottomBorder type="" width="" color=""/></hh:borderFill>'),
+     [None, '0', '0', 'NONE', '0', 'NONE', '0', '0', 'NONE', '0', '0', None, None, None, None,
+      None, None, None, None, None, None, None, None]),
+    (('<hh:borderFill id="" threeD="" shadow="" centerLine="" breakCellSeparateLine=""><hh:slash type="'
+     '" Crooked="" isCounter=""/><hh:backSlash type="" Crooked="" isCounter=""/><hh:leftBorder type=""'
+     ' width="" color=""/><hh:rightBorder type="" width="" color=""/><hh:topBorder type="" width="" co'
+     'lor=""/><hh:bottomBorder type="" width="" color=""/><hc:fillBrush><hc:winBrush faceColor="" hatc'
+     'hColor="" alpha=""/></hc:fillBrush></hh:borderFill>'),
+     [None, '0', '0', 'NONE', '0', 'NONE', '0', '0', 'NONE', '0', '0', None, None, None, None,
+      None, None, None, None, None, None, None, None, None, '#000000', '0']),
+    (('<hh:charPr id="" height="" textColor="" shadeColor="" useFontSpace="" useKerning="" symMark="" b'
+     'orderFillIDRef=""><hh:fontRef hangul="" latin="" hanja="" japanese="" other="" symbol="" user=""'
+     '/><hh:ratio hangul="" latin="" hanja="" japanese="" other="" symbol="" user=""/><hh:spacing hang'
+     'ul="" latin="" hanja="" japanese="" other="" symbol="" user=""/><hh:relSz hangul="" latin="" han'
+     'ja="" japanese="" other="" symbol="" user=""/><hh:offset hangul="" latin="" hanja="" japanese=""'
+     ' other="" symbol="" user=""/><hh:underline type="" shape="" color=""/><hh:strikeout shape="" col'
+     'or=""/><hh:outline type=""/><hh:shadow type="" color="" offsetX="" offsetY=""/></hh:charPr>'),
+     [None, None, '#000000', 'none', '0', '0', 'NONE', None, None, None, None, None, None,
+      None, None, None, None, None, None, None, None, None, None, None, None, None, None, None,
+      None, '100', '100', '100', '100', '100', '100', '100', '0', '0', '0', '0', '0', '0', '0',
+      'NONE', 'SOLID', '#000000', 'NONE', '#000000', 'NONE', 'NONE', None, '10', '10']),
+    (('<hh:charPr id="" height="" textColor="" shadeColor="" useFontSpace="" useKerning="" symMark="" b'
+     'orderFillIDRef=""><hh:fontRef hangul="" latin="" hanja="" japanese="" other="" symbol="" user=""'
+     '/><hh:ratio hangul="" latin="" hanja="" japanese="" other="" symbol="" user=""/><hh:spacing hang'
+     'ul="" latin="" hanja="" japanese="" other="" symbol="" user=""/><hh:relSz hangul="" latin="" han'
+     'ja="" japanese="" other="" symbol="" user=""/><hh:offset hangul="" latin="" hanja="" japanese=""'
+     ' other="" symbol="" user=""/><hh:bold/><hh:underline type="" shape="" color=""/><hh:strikeout sh'
+     'ape="" color=""/><hh:outline type=""/><hh:shadow type="" color="" offsetX="" offsetY=""/></hh:ch'
+     'arPr>'),
+     [None, None, None, 'none', '0', '0', 'NONE', None, None, None, None, None, None, None,
+      None, None, None, None, None, None, None, None, '0', '0', '0', '0', '0', '0', '0', '100',
+      '100', '100', '100', '100', '100', '100', '0', '0', '0', '0', '0', '0', '0', 'NONE',
+      'SOLID', '#000000', 'NONE', '#000000', 'NONE', None, None, '10', '10']),
+    (('<hh:charPr id="" height="" textColor="" shadeColor="" useFontSpace="" useKerning="" symMark="" b'
+     'orderFillIDRef=""><hh:fontRef hangul="" latin="" hanja="" japanese="" other="" symbol="" user=""'
+     '/><hh:ratio hangul="" latin="" hanja="" japanese="" other="" symbol="" user=""/><hh:spacing hang'
+     'ul="" latin="" hanja="" japanese="" other="" symbol="" user=""/><hh:relSz hangul="" latin="" han'
+     'ja="" japanese="" other="" symbol="" user=""/><hh:offset hangul="" latin="" hanja="" japanese=""'
+     ' other="" symbol="" user=""/><hh:underline type="" shape="" color=""/><hh:strikeout shape="" col'
+     'or=""/><hh:outline type=""/><hh:shadow type="" color="" offsetX="" offsetY=""/><hh:engrave/></hh'
+     ':charPr>'),
+     ['22', '2200', '#000000', 'none', '0', '0', 'NONE', '2', '6', '6', '6', '6', '6', '6',
+      '6', '100', '100', '100', '100', '100', '100', '100', '-6', '-6', '-6', '-6', '-6', '-6',
+      '-6', '100', '100', '100', '100', '100', '100', '100', '0', '0', '0', '0', '0', '0', '0',
+      'NONE', 'SOLID', '#000000', 'NONE', '#000000', 'NONE', 'NONE', '#C0C0C0', '10', '10']),
+    (('<hh:paraPr id="" tabPrIDRef="" condense="" fontLineHeight="" snapToGrid="" suppressLineNumbers="'
+     '" checked=""><hh:align horizontal="" vertical=""/><hh:heading type="" idRef="" level=""/><hh:bre'
+     'akSetting breakLatinWord="" breakNonLatinWord="" widowOrphan="" keepWithNext="" keepLines="" pag'
+     'eBreakBefore="" lineWrap=""/><hh:autoSpacing eAsianEng="" eAsianNum=""/><hh:margin><hc:intent va'
+     'lue="" unit=""/><hc:left value="" unit=""/><hc:right value="" unit=""/><hc:prev value="" unit=""'
+     '/><hc:next value="" unit=""/></hh:margin><hh:lineSpacing type="" value="" unit=""/><hh:border bo'
+     'rderFillIDRef="" offsetLeft="" offsetRight="" offsetTop="" offsetBottom="" connect="" ignoreMarg'
+     'in=""/></hh:paraPr>'),
+     [None, None, '0', '0', None, '0', '0', None, 'BASELINE', 'NONE', '0', '0', 'KEEP_WORD',
+      None, '0', '0', '0', '0', 'BREAK', '0', '0', None, 'HWPUNIT', None, 'HWPUNIT', None,
+      'HWPUNIT', None, 'HWPUNIT', None, 'HWPUNIT', 'PERCENT', None, 'HWPUNIT', None, '0', '0',
+      '0', '0', '0', '0']),
+]
+HD = [
+    ('<?xml version="1.0" encoding="UTF-8" standalone="yes" ?><hh:head xmlns:hp="http://www.hancom.co.'
+     'kr/hwpml/2011/paragraph" xmlns:hs="http://www.hancom.co.kr/hwpml/2011/section" xmlns:hc="http://'
+     'www.hancom.co.kr/hwpml/2011/core" xmlns:hh="http://www.hancom.co.kr/hwpml/2011/head" version="1.'
+     '5" secCnt="1"><hh:beginNum page="1" footnote="1" endnote="1" pic="1" tbl="1" equation="1"/><hh:r'
+     'efList><hh:fontfaces itemCnt="7"><hh:fontface lang="HANGUL" fontCnt="7">'),
+    (0, '0|맑은 고딕|5|3|2|0|0|2|0|4'),
+    (0, '1|바탕|6|0|0|1|1|1|1|1'),
+    (0, '2|함초롬돋움|6|4|0|1|1|1|1|1'),
+    (0, '3|함초롬바탕|6|4|0|1|1|1|1|1'),
+    (0, '4|휴먼명조|5|4|0|1|1|1|1|1'),
+    (0, '5|HY견명조|6|0|0|1|1|1|1|1'),
+    (0, '6|HY헤드라인M|6|0|0|1|1|1|1|1'),
+    '</hh:fontface><hh:fontface lang="LATIN" fontCnt="7">',
+    (0, '0|맑은 고딕|5|3|2|0|0|2|0|4'),
+    (0, '1|바탕|6|0|0|1|1|1|1|1'),
+    (0, '2|함초롬돋움|6|4|0|1|1|1|1|1'),
+    (0, '3|함초롬바탕|6|4|0|1|1|1|1|1'),
+    (0, '4|휴먼명조|5|4|0|1|1|1|1|1'),
+    (0, '5|HY견명조|6|0|0|1|1|1|1|1'),
+    (0, '6|HY헤드라인M|6|0|0|1|1|1|1|1'),
+    '</hh:fontface><hh:fontface lang="HANJA" fontCnt="7">',
+    (0, '0|맑은 고딕|5|3|2|0|0|2|0|4'),
+    (0, '1|바탕|6|0|0|1|1|1|1|1'),
+    (0, '2|함초롬돋움|6|4|0|1|1|1|1|1'),
+    (0, '3|함초롬바탕|6|4|0|1|1|1|1|1'),
+    (0, '4|휴먼명조|5|4|0|1|1|1|1|1'),
+    (0, '5|HY견명조|6|0|0|1|1|1|1|1'),
+    (0, '6|HY헤드라인M|6|0|0|1|1|1|1|1'),
+    '</hh:fontface><hh:fontface lang="JAPANESE" fontCnt="7">',
+    (0, '0|맑은 고딕|5|3|2|0|0|2|0|4'),
+    (0, '1|바탕|6|0|0|1|1|1|1|1'),
+    (0, '2|함초롬돋움|6|4|0|1|1|1|1|1'),
+    (0, '3|함초롬바탕|6|4|0|1|1|1|1|1'),
+    (0, '4|휴먼명조|5|4|0|1|1|1|1|1'),
+    (0, '5|HY견명조|6|0|0|1|1|1|1|1'),
+    (0, '6|HY헤드라인M|6|0|0|1|1|1|1|1'),
+    '</hh:fontface><hh:fontface lang="OTHER" fontCnt="7">',
+    (0, '0|맑은 고딕|5|3|2|0|0|2|0|4'),
+    (0, '1|바탕|6|4|2|2|2|2|2|4'),
+    (0, '2|함초롬돋움|6|4|0|1|1|1|1|1'),
+    (0, '3|함초롬바탕|6|4|0|1|1|1|1|1'),
+    (0, '4|휴먼명조|6|4|2|2|2|2|2|4'),
+    (0, '5|HY견명조|6|4|2|2|2|2|2|4'),
+    (0, '6|HY헤드라인M|6|4|2|2|2|2|2|4'),
+    '</hh:fontface><hh:fontface lang="SYMBOL" fontCnt="7">',
+    (0, '0|맑은 고딕|5|3|2|0|0|2|0|4'),
+    (0, '1|바탕|6|0|0|1|1|1|1|1'),
+    (0, '2|함초롬돋움|6|4|0|1|1|1|1|1'),
+    (0, '3|함초롬바탕|6|4|0|1|1|1|1|1'),
+    (0, '4|휴먼명조|5|4|0|1|1|1|1|1'),
+    (0, '5|HY견명조|6|0|0|1|1|1|1|1'),
+    (0, '6|HY헤드라인M|6|0|0|1|1|1|1|1'),
+    '</hh:fontface><hh:fontface lang="USER" fontCnt="7">',
+    (0, '0|맑은 고딕|5|3|2|0|0|2|0|4'),
+    (0, '1|바탕|6|0|0|1|1|1|1|1'),
+    (0, '2|함초롬돋움|6|4|0|1|1|1|1|1'),
+    (0, '3|함초롬바탕|6|4|0|1|1|1|1|1'),
+    (0, '4|휴먼명조|5|4|0|1|1|1|1|1'),
+    (0, '5|HY견명조|6|0|0|1|1|1|1|1'),
+    (0, '6|HY헤드라인M|6|0|0|1|1|1|1|1'),
+    '</hh:fontface></hh:fontfaces><hh:borderFills itemCnt="25">',
+    (1, '1|NONE|0.1 mm|NONE|0.1 mm|NONE|0.1 mm|NONE|0.1 mm'),
+    (2, '2|#FF000000'),
+    (1, '3|SOLID|0.12 mm|SOLID|0.12 mm|SOLID|0.12 mm|SOLID|0.12 mm'),
+    (3, '4|SOLID|0.12 mm|#000000|SOLID|0.12 mm|#000000|SOLID|0.12 mm|#000000|SOLID|0.12 mm|#000000'),
+    (2, '5|#000000'),
+    (3, '6|SOLID|0.12 mm|#000000|SOLID|0.12 mm|#000000|NONE|0.12 mm|#000000|NONE|0.12 mm|#000000'),
+    (4, '7|SOLID|0.12 mm|#000000|SOLID|0.12 mm|#000000|SOLID|0.12 mm|#000000|SOLID|0.12 mm|#000000|#0077B0'),
+    (4, '8|SOLID|0.12 mm|#000000|SOLID|0.12 mm|#000000|SOLID|0.12 mm|#000000|SOLID|0.12 mm|#000000|#ECF5FF'),
+    (4, '9|NONE|0.12 mm|#000000|NONE|0.12 mm|#000000|NONE|0.12 mm|#000000|NONE|0.12 mm|#000000|#000000'),
+    (4, '10|NONE|0.12 mm|#000000|NONE|0.12 mm|#000000|NONE|0.12 mm|#000000|NONE|0.12 mm|#000000|#006DDB'),
+    (4, '11|NONE|0.12 mm|#000000|NONE|0.12 mm|#000000|NONE|0.12 mm|#000000|NONE|0.12 mm|#000000|#EA0000'),
+    (3, '12|NONE|0.12 mm|#000000|NONE|0.12 mm|#000000|NONE|0.12 mm|#000000|NONE|0.12 mm|#000000'),
+    (4, '13|SOLID|0.1 mm|#003366|SOLID|0.1 mm|#003366|SOLID|0.1 mm|#003366|SOLID|0.1 mm|#003366|#18304B'),
+    (3, '14|SOLID|0.4 mm|#333333|NONE|0.4 mm|#333333|NONE|0.4 mm|#333333|SOLID|0.4 mm|#333333'),
+    (4, '15|SOLID|0.4 mm|#000000|SOLID|0.12 mm|#000000|SOLID|0.4 mm|#000000|DOUBLE_SLIM|0.5 mm|#000000|#E6EEF7'),
+    (4, '16|SOLID|0.12 mm|#000000|SOLID|0.12 mm|#000000|SOLID|0.4 mm|#000000|DOUBLE_SLIM|0.5 mm|#000000|#E6EEF7'),
+    (4, '17|SOLID|0.12 mm|#000000|SOLID|0.4 mm|#000000|SOLID|0.4 mm|#000000|DOUBLE_SLIM|0.5 mm|#000000|#E6EEF7'),
+    (3, '18|SOLID|0.4 mm|#000000|SOLID|0.12 mm|#000000|DOUBLE_SLIM|0.5 mm|#000000|SOLID|0.12 mm|#000000'),
+    (3, '19|SOLID|0.12 mm|#000000|SOLID|0.12 mm|#000000|DOUBLE_SLIM|0.5 mm|#000000|SOLID|0.12 mm|#000000'),
+    (3, '20|SOLID|0.12 mm|#000000|SOLID|0.4 mm|#000000|DOUBLE_SLIM|0.5 mm|#000000|SOLID|0.12 mm|#000000'),
+    (3, '21|SOLID|0.4 mm|#000000|SOLID|0.12 mm|#000000|SOLID|0.12 mm|#000000|SOLID|0.12 mm|#000000'),
+    (3, '22|SOLID|0.12 mm|#000000|SOLID|0.4 mm|#000000|SOLID|0.12 mm|#000000|SOLID|0.12 mm|#000000'),
+    (3, '23|SOLID|0.4 mm|#000000|SOLID|0.12 mm|#000000|SOLID|0.12 mm|#000000|SOLID|0.4 mm|#000000'),
+    (3, '24|SOLID|0.12 mm|#000000|SOLID|0.12 mm|#000000|SOLID|0.12 mm|#000000|SOLID|0.4 mm|#000000'),
+    (3, '25|SOLID|0.12 mm|#000000|SOLID|0.4 mm|#000000|SOLID|0.12 mm|#000000|SOLID|0.4 mm|#000000'),
+    '</hh:borderFills><hh:charProperties itemCnt="24">',
+    (5, '0|1000|2|2|2|2|2|2|2|2|100|100|100|100|100|100|100|0|0|0|0|0|0|0|#B2B2B2'),
+    (6, '1|1300|#000000|5|4|4|4|4|4|4|4|100|100|100|100|100|100|100|NONE|#C0C0C0'),
+    (6, '2|1200|#000000|2|0|0|0|0|0|0|0|100|100|100|100|100|100|100|NONE|#C0C0C0'),
+    (6, '3|1300|#000000|2|0|0|0|0|0|0|0|100|100|100|100|100|100|100|NONE|#C0C0C0'),
+    (5, '4|1000|1|1|1|1|1|1|1|1|100|100|100|100|100|100|100|0|0|0|0|0|0|0|#C0C0C0'),
+    (5, '5|1400|2|4|4|4|4|4|4|4|97|97|97|97|97|97|97|0|0|0|0|0|0|0|#C0C0C0'),
+    (5, '6|1000|2|1|1|1|1|1|1|1|100|100|100|100|100|100|100|0|0|0|0|0|0|0|#C0C0C0'),
+    (5, '7|2000|2|6|6|6|6|6|6|6|100|100|100|100|100|100|100|0|0|0|0|0|0|0|#C0C0C0'),
+    (5, '8|50|1|1|1|1|1|1|1|1|100|100|100|100|100|100|100|0|0|0|0|0|0|0|#C0C0C0'),
+    (5, '9|200|1|1|1|1|1|1|1|1|100|100|100|100|100|100|100|-11|-11|-11|-11|-11|-11|-11|#C0C0C0'),
+    (5, '10|150|1|1|1|1|1|1|1|1|100|100|100|100|100|100|100|-11|-11|-11|-11|-11|-11|-11|#C0C0C0'),
+    (5, '11|100|5|1|1|1|1|1|1|1|100|100|100|100|100|100|100|0|0|0|0|0|0|0|#C0C0C0'),
+    (5, '12|600|2|3|3|3|3|3|3|3|100|100|100|100|100|100|100|0|0|0|0|0|0|0|#C0C0C0'),
+    (5, '13|1500|2|0|0|0|0|0|0|0|100|100|100|100|100|100|100|0|0|0|0|0|0|0|#C0C0C0'),
+    (6, '14|1500|#000000|2|4|4|4|4|4|4|4|97|97|97|97|97|97|97|NONE|#C0C0C0'),
+    (5, '15|1700|2|6|6|6|6|6|6|6|100|100|100|100|100|100|100|0|0|0|0|0|0|0|#C0C0C0'),
+    (5, '16|700|2|4|4|4|4|4|4|4|97|97|97|97|97|97|97|0|0|0|0|0|0|0|#C0C0C0'),
+    (5, '17|1600|1|1|1|1|1|1|1|1|100|100|100|100|100|100|100|0|0|0|0|0|0|0|#C0C0C0'),
+    (6, '18|1700|#FFFFFF|2|5|5|5|5|5|5|5|100|100|100|100|100|100|100|NONE|#C0C0C0'),
+    (6, '19|1700|#FFFFFF|5|6|6|6|6|6|6|6|100|100|100|100|100|100|100|CONTINUOUS|#000000'),
+    (5, '20|1300|2|0|0|0|0|0|0|0|97|97|97|97|97|97|97|0|0|0|0|0|0|0|#C0C0C0'),
+    (5, '21|2200|5|6|6|6|6|6|6|6|100|100|100|100|100|100|100|-8|-8|-8|-8|-8|-8|-8|#C0C0C0'),
+    (7, ''),
+    (5, '23|1200|2|0|0|0|0|0|0|0|100|100|100|100|100|100|100|0|0|0|0|0|0|0|#C0C0C0'),
+    ('</hh:charProperties><hh:tabProperties itemCnt="3"><hh:tabPr id="0" autoTabLeft="0" autoTabRight='
+     '"0"/><hh:tabPr id="1" autoTabLeft="0" autoTabRight="0"><hh:tabItem pos="90624" type="CENTER" lea'
+     'der="DASH"/></hh:tabPr><hh:tabPr id="2" autoTabLeft="0" autoTabRight="0"><hh:tabItem pos="2922" '
+     'type="LEFT" leader="NONE"/></hh:tabPr></hh:tabProperties><hh:paraProperties itemCnt="18">'),
+    (8, '0|0|1|JUSTIFY|KEEP_WORD|0|0|0|0|0|160|1'),
+    (8, '1|0|1|JUSTIFY|KEEP_WORD|0|0|0|0|0|160|2'),
+    (8, '2|0|1|CENTER|BREAK_WORD|0|0|0|0|0|160|2'),
+    (8, '3|0|1|CENTER|BREAK_WORD|0|0|0|0|0|160|1'),
+    (8, '4|0|1|JUSTIFY|KEEP_WORD|0|0|0|0|0|160|5'),
+    (8, '5|0|1|RIGHT|BREAK_WORD|0|0|0|0|0|160|2'),
+    (8, '6|0|1|JUSTIFY|KEEP_WORD|0|0|0|0|0|150|1'),
+    (8, '7|0|1|JUSTIFY|KEEP_WORD|0|0|0|0|1000|160|2'),
+    (8, '8|0|1|CENTER|BREAK_WORD|-1944|400|400|0|0|130|5'),
+    (8, '9|2|0|JUSTIFY|KEEP_WORD|-9902|0|0|0|0|160|2'),
+    (8, '10|1|1|CENTER|BREAK_WORD|0|0|0|0|0|200|1'),
+    (8, '11|0|1|JUSTIFY|KEEP_WORD|-7540|0|0|0|600|170|2'),
+    (8, '12|2|0|JUSTIFY|KEEP_WORD|-9902|0|0|600|0|160|2'),
+    (8, '13|0|1|CENTER|BREAK_WORD|0|0|0|0|0|105|5'),
+    (8, '14|0|1|CENTER|KEEP_WORD|0|400|400|0|0|130|2'),
+    (8, '15|2|0|JUSTIFY|KEEP_WORD|-6000|0|0|0|0|160|2'),
+    (8, '16|2|0|JUSTIFY|KEEP_WORD|-13726|0|0|0|0|155|2'),
+    (8, '17|0|1|LEFT|KEEP_WORD|0|400|400|0|0|130|2'),
+    ('</hh:paraProperties><hh:styles itemCnt="1"><hh:style id="0" type="PARA" name="바탕글" engName="Norm'
+     'al" paraPrIDRef="1" charPrIDRef="6" nextStyleIDRef="0" langID="1042" lockForm="0"/></hh:styles><'
+     '/hh:refList><hh:compatibleDocument targetProgram="HWP201X"><hh:layoutCompatibility/></hh:compati'
+     'bleDocument><hh:docOption><hh:linkinfo path="" pageInherit="1" footnoteInherit="0"/></hh:docOpti'
+     'on><hh:trackchageConfig flags="56"/></hh:head>'),
+]
+
 HP = "http://www.hancom.co.kr/hwpml/2011/"
 NS = f'xmlns:hp="{HP}paragraph" xmlns:hs="{HP}section" xmlns:hc="{HP}core" xmlns:hh="{HP}head"'
 X = '<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>'
-FONTS = ["휴먼명조", "HY헤드라인M", "맑은 고딕"]
-LANGS = ["HANGUL", "LATIN", "HANJA", "JAPANESE", "OTHER", "SYMBOL", "USER"]
-ROMAN = "ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩ"
-K = "#000000"
-L1 = ("SOLID", "0.12", K)
-BF = {
-    "none": (None, None, None, None, None),
-    "cell": (L1, L1, L1, L1, None),
-    "head": (L1, L1, L1, ("DOUBLE_SLIM", "0.5", K), "#E7EEF8"),
-    "chno": (("SOLID", "0.12", "#1F6FB2"),) * 4 + ("#1F6FB2",),
-    "chnm": (("SOLID", "0.12", "#9DB4D6"),) * 4 + ("#EEF3FA",),
-    "scno": (("SOLID", "0.12", "#1F3864"),) * 4 + ("#1F3864",),
-    "scnm": (None, None, None, ("SOLID", "0.4", "#1F3864"), None),
-    "title": (None, None, ("SOLID", "1.0", "#1F6FB2"), ("SOLID", "0.7", K), None),
-}
-CP = {
-    "body": (14, 0, 0, K),
-    "title": (22, 1, 0, K),
-    "org": (13, 0, 0, K),
-    "chno": (16, 1, 0, "#FFFFFF"),
-    "chnm": (18, 1, 0, K),
-    "scno": (14, 1, 0, "#FFFFFF"),
-    "scnm": (15, 1, 0, K),
-    "th": (12, 2, 1, K),
-    "td": (12, 2, 0, K),
-    "note": (12.5, 2, 0, K),
-    "gap": (6, 0, 0, K),
-    "att": (14, 0, 1, K),
-}
-PP = {
-    "body": ("JUSTIFY", 160, 0, 0, 0, 0, 0),
-    "center": ("CENTER", 130, 0, 0, 0, 0, 0),
-    "right": ("RIGHT", 160, 0, 0, 0, 600, 0),
-    "box": ("JUSTIFY", 130, 0, 0, 900, 300, 1),
-    "big": ("JUSTIFY", 160, 0, -2600, 0, 0, 0),
-    "item": ("JUSTIFY", 160, 1400, -1500, 0, 0, 0),
-    "sub": ("JUSTIFY", 160, 3000, -1300, 0, 0, 0),
-    "note": ("JUSTIFY", 150, 2900, -1500, 0, 0, 0),
-    "cellc": ("CENTER", 130, 0, 0, 0, 0, 0),
-    "celll": ("LEFT", 130, 0, 0, 0, 0, 0),
-    "gap": ("JUSTIFY", 100, 0, 0, 0, 0, 0),
-    "tbl": ("CENTER", 100, 0, 0, 200, 300, 0),
-}
-IB = {k: i + 1 for i, k in enumerate(BF)}
-IC = {k: i for i, k in enumerate(CP)}
-IP = {k: i for i, k in enumerate(PP)}
-W = 48190
 NL = chr(10)
-TID = [1000]
+ROMAN = "ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩ"
+W = 46800
+TB = ['15', '16', '17', '18', '19', '20', '21', '4', '22', '23', '24', '25']
+BODY_CP, PLAIN_CP, HEAD_CP = '2', '23', '3'
+HEAD_PP, CELL_PP, LEFT_PP = '8', '14', '17'
+TID = [1900100000]
+
+
+def fill(skel, vals):
+    parts = skel.split('=""')
+    s = parts[0]
+    for v, p in zip(vals, parts[1:]):
+        s += '="' + v + '"' + p
+    return s
+
+
+def header():
+    s = ""
+    for x in HD:
+        if isinstance(x, str):
+            s += x
+            continue
+        skel, const = G[x[0]]
+        it = iter(x[1].split("|"))
+        s += fill(skel, [c if c is not None else next(it) for c in const])
+    return s
 
 
 def esc(s):
     return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
-def side(n, v):
-    t, w, c = v or ("NONE", "0.1", K)
-    return f'<hh:{n}Border type="{t}" width="{w} mm" color="{c}"/>'
+def t(text):
+    return f"<hp:t>{esc(text)}</hp:t>" if text else "<hp:t/>"
 
 
-def seven(tag, val):
-    return f"<hh:{tag} " + " ".join(f'{x.lower()}="{val}"' for x in LANGS) + "/>"
+def run(cp, inner=""):
+    return f'<hp:run charPrIDRef="{cp}">{inner}</hp:run>' if inner else f'<hp:run charPrIDRef="{cp}"/>'
 
 
-def header():
-    fonts = ""
-    for x in LANGS:
-        fonts += f'<hh:fontface lang="{x}" fontCnt="3">'
-        for i, f in enumerate(FONTS):
-            fonts += f'<hh:font id="{i}" face="{f}" type="TTF" isEmbedded="0"/>'
-        fonts += "</hh:fontface>"
-    bfs = ""
-    for k, v in BF.items():
-        bfs += f'<hh:borderFill id="{IB[k]}" threeD="0" shadow="0" centerLine="NONE" breakCellSeparateLine="0">'
-        bfs += '<hh:slash type="NONE" Crooked="0" isCounter="0"/>'
-        bfs += '<hh:backSlash type="NONE" Crooked="0" isCounter="0"/>'
-        bfs += side("left", v[0]) + side("right", v[1]) + side("top", v[2]) + side("bottom", v[3])
-        bfs += f'<hh:diagonal type="SOLID" width="0.1 mm" color="{K}"/>'
-        if v[4]:
-            bfs += f'<hc:fillBrush><hc:winBrush faceColor="{v[4]}" hatchColor="{K}" alpha="0"/></hc:fillBrush>'
-        bfs += "</hh:borderFill>"
-    cps = ""
-    for k, (sz, f, b, col) in CP.items():
-        cps += f'<hh:charPr id="{IC[k]}" height="{int(sz * 100)}" textColor="{col}" shadeColor="none"'
-        cps += ' useFontSpace="0" useKerning="0" symMark="NONE" borderFillIDRef="1">'
-        cps += seven("fontRef", f) + seven("ratio", 100) + seven("spacing", 0)
-        cps += seven("relSz", 100) + seven("offset", 0)
-        if b:
-            cps += "<hh:bold/>"
-        cps += f'<hh:underline type="NONE" shape="SOLID" color="{K}"/>'
-        cps += f'<hh:strikeout shape="NONE" color="{K}"/><hh:outline type="NONE"/>'
-        cps += '<hh:shadow type="NONE" color="#C0C0C0" offsetX="10" offsetY="10"/></hh:charPr>'
-    pps = ""
-    for k, (a, ls, le, ind, pv, nx, kw) in PP.items():
-        pps += f'<hh:paraPr id="{IP[k]}" tabPrIDRef="0" condense="0" fontLineHeight="0"'
-        pps += ' snapToGrid="1" suppressLineNumbers="0" checked="0">'
-        pps += f'<hh:align horizontal="{a}" vertical="BASELINE"/>'
-        pps += '<hh:heading type="NONE" idRef="0" level="0"/>'
-        pps += '<hh:breakSetting breakLatinWord="KEEP_WORD" breakNonLatinWord="KEEP_WORD"'
-        pps += f' widowOrphan="0" keepWithNext="{kw}" keepLines="0" pageBreakBefore="0" lineWrap="BREAK"/>'
-        pps += '<hh:autoSpacing eAsianEng="0" eAsianNum="0"/>'
-        pps += f'<hh:margin><hc:intent value="{ind}" unit="HWPUNIT"/>'
-        pps += f'<hc:left value="{le}" unit="HWPUNIT"/><hc:right value="0" unit="HWPUNIT"/>'
-        pps += f'<hc:prev value="{pv}" unit="HWPUNIT"/><hc:next value="{nx}" unit="HWPUNIT"/></hh:margin>'
-        pps += f'<hh:lineSpacing type="PERCENT" value="{ls}" unit="HWPUNIT"/>'
-        pps += '<hh:border borderFillIDRef="1" offsetLeft="0" offsetRight="0" offsetTop="0"'
-        pps += ' offsetBottom="0" connect="0" ignoreMargin="0"/></hh:paraPr>'
-    h = X + f'<hh:head {NS} version="1.5" secCnt="1">'
-    h += '<hh:beginNum page="1" footnote="1" endnote="1" pic="1" tbl="1" equation="1"/><hh:refList>'
-    h += f'<hh:fontfaces itemCnt="7">{fonts}</hh:fontfaces>'
-    h += f'<hh:borderFills itemCnt="{len(BF)}">{bfs}</hh:borderFills>'
-    h += f'<hh:charProperties itemCnt="{len(CP)}">{cps}</hh:charProperties>'
-    h += '<hh:tabProperties itemCnt="1"><hh:tabPr id="0" autoTabLeft="0" autoTabRight="0"/></hh:tabProperties>'
-    h += f'<hh:paraProperties itemCnt="{len(PP)}">{pps}</hh:paraProperties>'
-    h += '<hh:styles itemCnt="1"><hh:style id="0" type="PARA" name="바탕글" engName="Normal"'
-    h += ' paraPrIDRef="0" charPrIDRef="0" nextStyleIDRef="0" langID="1042" lockForm="0"/></hh:styles>'
-    h += '</hh:refList><hh:compatibleDocument targetProgram="HWP201X"><hh:layoutCompatibility/>'
-    h += '</hh:compatibleDocument><hh:docOption><hh:linkinfo path="" pageInherit="1" footnoteInherit="0"/>'
-    h += "</hh:docOption></hh:head>"
-    return h
+def para(pp, runs):
+    p = f'<hp:p id="0" paraPrIDRef="{pp}" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0">'
+    return p + runs + "</hp:p>"
 
 
-def para(pp, cp, text="", inner=""):
-    t = f"<hp:t>{esc(text)}</hp:t>" if text else ""
-    p = f'<hp:p id="0" paraPrIDRef="{IP[pp]}" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0">'
-    return p + f'<hp:run charPrIDRef="{IC[cp]}">{inner}{t}</hp:run></hp:p>'
+def tc(c, r, w, h, bf, paras, hm=0, span=1):
+    s = f'<hp:tc name="" header="0" hasMargin="{hm}" protect="0" editable="0" dirty="0" borderFillIDRef="{bf}">'
+    s += '<hp:subList id="" textDirection="HORIZONTAL" lineWrap="BREAK" vertAlign="CENTER" linkListIDRef="0"'
+    s += ' linkListNextIDRef="0" textWidth="0" textHeight="0" hasTextRef="0" hasNumRef="0">'
+    s += f'{paras}</hp:subList><hp:cellAddr colAddr="{c}" rowAddr="{r}"/>'
+    s += f'<hp:cellSpan colSpan="{span}" rowSpan="1"/><hp:cellSz width="{w}" height="{h}"/>'
+    return s + '<hp:cellMargin left="141" right="141" top="141" bottom="141"/></hp:tc>'
 
 
-def table(rows, widths, grid, h, pad):
+def tbl(rows, ncol, bf, w, h, out):
+    z = TID[0] - 1900100000
     TID[0] += 1
-    out = ""
-    for r, row in enumerate(rows):
-        out += "<hp:tr>"
-        for c, (txt, cp, pp, bf) in enumerate(row):
-            ps = "".join(para(pp, cp, x) for x in str(txt).split(NL))
-            hd = 1 if r == 0 and grid else 0
-            out += f'<hp:tc name="" header="{hd}" hasMargin="1" protect="0" editable="0" dirty="0"'
-            out += f' borderFillIDRef="{IB[bf]}"><hp:subList id="" textDirection="HORIZONTAL"'
-            out += ' lineWrap="BREAK" vertAlign="CENTER" linkListIDRef="0" linkListNextIDRef="0"'
-            out += ' textWidth="0" textHeight="0" hasTextRef="0" hasNumRef="0">'
-            out += f'{ps}</hp:subList><hp:cellAddr colAddr="{c}" rowAddr="{r}"/>'
-            out += '<hp:cellSpan colSpan="1" rowSpan="1"/>'
-            out += f'<hp:cellSz width="{widths[c]}" height="{h}"/>'
-            out += f'<hp:cellMargin left="340" right="340" top="{pad}" bottom="{pad}"/></hp:tc>'
-        out += "</hp:tr>"
-    t = f'<hp:tbl id="{TID[0]}" zOrder="0" numberingType="TABLE" textWrap="TOP_AND_BOTTOM"'
-    t += ' textFlow="BOTH_SIDES" lock="0" dropcapstyle="None" pageBreak="CELL" repeatHeader="1"'
-    t += f' rowCnt="{len(rows)}" colCnt="{len(rows[0])}" cellSpacing="0" borderFillIDRef="1" noAdjust="0">'
-    t += f'<hp:sz width="{sum(widths)}" widthRelTo="ABSOLUTE" height="{h * len(rows)}"'
-    t += ' heightRelTo="ABSOLUTE" protect="0"/>'
-    t += '<hp:pos treatAsChar="1" affectLSpacing="0" flowWithText="1" allowOverlap="0"'
-    t += ' holdAnchorAndSO="0" vertRelTo="PARA" horzRelTo="PARA" vertAlign="TOP" horzAlign="LEFT"'
-    t += ' vertOffset="0" horzOffset="0"/>'
-    t += '<hp:outMargin left="0" right="0" top="0" bottom="0"/>'
-    t += '<hp:inMargin left="283" right="283" top="200" bottom="200"/>'
-    return t + out + "</hp:tbl>"
+    s = f'<hp:tbl id="{TID[0] - 1}" zOrder="{z}" numberingType="TABLE" textWrap="TOP_AND_BOTTOM"'
+    s += ' textFlow="BOTH_SIDES" lock="0" dropcapstyle="None" pageBreak="CELL" repeatHeader="1"'
+    s += f' rowCnt="{len(rows)}" colCnt="{ncol}" cellSpacing="0" borderFillIDRef="{bf}" noAdjust="0">'
+    s += f'<hp:sz width="{w}" widthRelTo="ABSOLUTE" height="{h}" heightRelTo="ABSOLUTE" protect="0"/>'
+    s += '<hp:pos treatAsChar="1" affectLSpacing="0" flowWithText="1" allowOverlap="0" holdAnchorAndSO="0"'
+    s += ' vertRelTo="PARA" horzRelTo="PARA" vertAlign="TOP" horzAlign="LEFT" vertOffset="0" horzOffset="0"/>'
+    s += '<hp:outMargin left="{}" right="{}" top="{}" bottom="{}"/>'.format(*out)
+    s += '<hp:inMargin left="141" right="141" top="141" bottom="141"/>'
+    return s + "".join("<hp:tr>" + "".join(r) + "</hp:tr>" for r in rows) + "</hp:tbl>"
+
+
+def secpr():
+    s = '<hp:secPr id="" textDirection="HORIZONTAL" spaceColumns="1134" tabStop="8000" tabStopVal="4000"'
+    s += ' tabStopUnit="HWPUNIT" outlineShapeIDRef="0" memoShapeIDRef="0" textVerticalWidthHead="0" masterPageCnt="0">'
+    s += '<hp:grid lineGrid="0" charGrid="0" wonggojiFormat="0"/>'
+    s += '<hp:startNum pageStartsOn="BOTH" page="0" pic="0" tbl="0" equation="0"/>'
+    s += '<hp:visibility hideFirstHeader="0" hideFirstFooter="0" hideFirstMasterPage="0"'
+    s += ' border="SHOW_ALL" fill="SHOW_ALL" hideFirstPageNum="0" hideFirstEmptyLine="0" showLineNumber="0"/>'
+    s += '<hp:lineNumberShape restartType="0" countBy="0" distance="0" startNumber="0"/>'
+    s += '<hp:pagePr landscape="WIDELY" width="59528" height="84188" gutterType="LEFT_ONLY">'
+    s += '<hp:margin header="2835" footer="2835" gutter="0" left="5669" right="5669" top="4252" bottom="4252"/>'
+    s += '</hp:pagePr></hp:secPr><hp:ctrl><hp:colPr id="" type="NEWSPAPER" layout="LEFT" colCount="1"'
+    s += ' sameSz="1" sameGap="0"/></hp:ctrl>'
+    return s
+
+
+def title_para(title, dept):
+    m = [141, 141, 141, 141]
+    rows = [[tc(0, 0, 7398, 524, 9, para(0, run(11)), 1), tc(1, 0, 40509, 524, 10, para(0, run(8)), 1)],
+            [tc(0, 1, 47907, 3331, 12, para(13, run(21, t(title)) + run(22)), 0, 2)],
+            [tc(0, 2, 7398, 482, 11, para(6, run(9)), 1), tc(1, 2, 40509, 482, 9, para(6, run(10)), 1)]]
+    first = run(0, secpr()) + run(0) + run(4, '<hp:ctrl><hp:pageNum pos="BOTTOM_CENTER" formatType="DIGIT" sideChar="-"/></hp:ctrl>')
+    first += run(6, tbl(rows, 2, 4, 47907, 4337, [283, 283, 283, 283]) + "<hp:t/>")
+    return [para(5, first), para(5, run(5, t(dept)))]
+
+
+def chap_para(n, name):
+    nm = " ".join(name) if len(name) <= 3 and " " not in name else name
+    row = [tc(0, 0, 3139, 2931, 7, para(10, run(18, t(ROMAN[n - 1])))),
+           tc(1, 0, 565, 2931, 6, para(0, run(17))),
+           tc(2, 0, 44457, 2931, 8, para(1, run(7, t(" " + nm))))]
+    return para(7, run(13, tbl([row], 3, 4, 48161, 2931, [0, 283, 283, 283])) + run(1, "<hp:t/>"))
+
+
+def sec_para(n, name):
+    w = min(max(18163, int(vis(name) * 1600) + 2400), 46800 - 3708)
+    row = [tc(0, 0, 3708, 2697, 13, para(3, run(19, t(str(n))))),
+           tc(1, 0, w, 2697, 14, para(4, run(15, t(" " + name))))]
+    return para(11, run(12, tbl([row], 2, 4, 3708 + w, 2697, [141, 141, 141, 141]) + "<hp:t/>"))
 
 
 def vis(s):
     return sum(0.55 if ord(ch) < 8192 else 1 for ch in s)
+
+
+def make_table(rows):
+    rows = [r.strip("|").split("|") for r in rows if not set(r) <= set("|:- ")]
+    rows = [[c.strip().replace("<br>", NL) for c in r] for r in rows]
+    n = max(len(r) for r in rows)
+    rows = [r + [""] * (n - len(r)) for r in rows]
+    nat = [max(vis(x) for r in rows for x in r[j].split(NL)) + 1.6 for j in range(n)]
+    cap = max(nat)
+    while sum(min(x, cap) for x in nat) > 37 and cap > 4:
+        cap -= 0.25
+    ww = [min(x, cap) for x in nat]
+    wid = [int(W * w / sum(ww)) for w in ww]
+    wid[-1] = W - sum(wid[:-1])
+    money = any(w in c for c in rows[0] for w in ("금액", "단가", "수량"))
+    longlast = any(len(r[-1]) > 18 for r in rows[1:])
+    out = []
+    last = len(rows) - 1
+    for i, r in enumerate(rows):
+        k = 0 if i == 0 else (9 if i == last else (3 if i == 1 else 6))
+        line = []
+        for j, x in enumerate(r):
+            bf = TB[k + (0 if j == 0 else (2 if j == n - 1 else 1))]
+            if i == 0:
+                pp, cp = HEAD_PP, HEAD_CP
+            else:
+                pp = LEFT_PP if j == n - 1 and (money or longlast) else CELL_PP
+                cp = BODY_CP if j == 0 else PLAIN_CP
+            ps = "".join(para(pp, run(cp, t(y))) for y in x.split(NL))
+            line.append(tc(j, i, wid[j], 2300, bf, ps))
+        out.append(line)
+    return para(2, run(5, tbl(out, n, 3, W, 2300 * len(rows), [141, 141, 141, 141]) + "<hp:t/>"))
 
 
 def after_colon(s, word):
@@ -241,49 +448,31 @@ def drop_number(s, most=2):
     return s
 
 
-def is_rule(r):
-    return set(r) <= set("|:- ")
-
-
-def make_table(rows):
-    rows = [r.strip("|").split("|") for r in rows if not is_rule(r)]
-    rows = [[c.strip().replace("<br>", NL) for c in r] for r in rows]
-    n = max(len(r) for r in rows)
-    rows = [r + [""] * (n - len(r)) for r in rows]
-    ww = []
-    for j in range(n):
-        mx = max(vis(x) for r in rows for x in r[j].split(NL))
-        ww.append(min(max(vis(rows[0][j]) + 1.5, min(mx, 8) + 2.5, mx * 0.6), 22))
-    wid = [int(W * w / sum(ww)) for w in ww]
-    money = any(w in c for c in rows[0] for w in ("금액", "단가", "수량"))
-    longlast = any(len(r[-1]) > 18 for r in rows[1:])
-    cells = [[(x, "th", "cellc", "head") for x in rows[0]]]
-    for r in rows[1:]:
-        line = []
-        for j, x in enumerate(r):
-            left = j == n - 1 and (money or longlast)
-            line.append((x, "td", "celll" if left else "cellc", "cell"))
-        cells.append(line)
-    return para("tbl", "td", inner=table(cells, wid, True, 2300, 420))
+def heading(s):
+    n = len(s) - len(s.lstrip("#"))
+    x = s[n:].strip()
+    if x[:1] and x[:1] in ROMAN:
+        x = x.lstrip(ROMAN)
+        if x[:1] == ".":
+            x = x[1:]
+    else:
+        k = len(x) - len(x.lstrip("0123456789"))
+        if k and x[k:k + 1] == ".":
+            x = x[k + 1:]
+    return n, x.strip()
 
 
 def is_purpose(name):
-    t = name.replace(" ", "")
-    return any(w in t for w in ("목적", "기대효과", "추진배경", "필요성"))
+    x = name.replace(" ", "")
+    return any(w in x for w in ("목적", "기대효과", "추진배경", "필요성"))
 
 
-def heading(s):
-    n = len(s) - len(s.lstrip("#"))
-    t = s[n:].strip()
-    if t[:1] and t[:1] in ROMAN:
-        t = t.lstrip(ROMAN)
-        if t[:1] == ".":
-            t = t[1:]
-    else:
-        k = len(t) - len(t.lstrip("0123456789"))
-        if k and t[k:k + 1] == ".":
-            t = t[k + 1:]
-    return n, t.strip()
+def gap(out):
+    if out and out[-1] != GAP:
+        out.append(GAP)
+
+
+GAP = para(12, run(16))
 
 
 def body(md):
@@ -324,6 +513,7 @@ def body(md):
                 else:
                     break
             out.append(make_table(rows))
+            out.append(GAP)
             continue
         if s.startswith("#"):
             n, name = heading(s)
@@ -331,17 +521,15 @@ def body(md):
                 ch += 1
                 sc = 0
                 chname = name
-                nm = " ".join(name) if len(name) <= 3 and " " not in name else name
-                row = [(ROMAN[ch - 1], "chno", "cellc", "chno"), (" " + nm, "chnm", "celll", "chnm")]
-                out.append(para("box", "body", inner=table([row], [3200, W - 3200], False, 2900, 200)))
+                gap(out)
+                out.append(chap_para(ch, name))
             else:
                 sc += 1
-                row = [(str(sc), "scno", "cellc", "scno"), (" " + name, "scnm", "celll", "scnm")]
-                out.append(para("box", "body", inner=table([row], [2600, 20000], False, 2300, 150)))
+                out.append(sec_para(sc, name))
             continue
         ind = len(raw) - len(raw.lstrip())
         if s.startswith("※"):
-            out.append(para("note", "note", "※ " + s.lstrip("※ ").strip()))
+            out.append(para(16, run(20, t("      ※ " + s.lstrip("※ ").strip()))))
             continue
         txt = s
         if s[:1] in "-*•◦❍○" and s[1:].strip():
@@ -349,50 +537,30 @@ def body(md):
         elif drop_number(s, 99) != s:
             txt = drop_number(s, 99)
         if ind >= 2:
-            out.append(para("sub", "body", "- " + txt))
+            out.append(para(16, run(5, t("      - " + txt))))
         elif sc == 0 and is_purpose(chname):
-            out.append(para("big", "body", "❍ " + txt))
+            out.append(para(15, run(5, t(" ❍ " + txt))))
         else:
-            out.append(para("item", "body", "◦ " + txt))
-    title = meta.get("제목", "○○ 계획(안)")
-    trow = [(title, "title", "cellc", "title")]
-    head = [para("center", "title", inner=table([trow], [W], False, 3600, 300))]
-    head.append(para("right", "org", meta.get("부서", "○○중학교 ○○부")))
-    if len(atts) == 1:
-        out.append(para("gap", "gap"))
-        out.append(para("body", "att", "붙임  " + atts[0] + ".  끝."))
-    elif atts:
-        out.append(para("gap", "gap"))
+            out.append(para(9, run(5, t("    ◦" + txt))))
+    while out and out[-1] == GAP:
+        out.pop()
+    head = title_para(meta.get("제목", "○○ 계획(안)"), meta.get("부서", "○○중학교 ○○부"))
+    if atts:
+        out.append(GAP)
         for k, a in enumerate(atts, 1):
-            lead = "붙임  " if k == 1 else chr(12288) * 2 + "  "
+            lead = " 붙임  " if k == 1 else " " + chr(12288) * 2 + "  "
+            num = f"{k}. " if len(atts) > 1 else ""
             end = "  끝." if k == len(atts) else ""
-            out.append(para("body", "att", f"{lead}{k}. {a}.{end}"))
-    elif out:
+            out.append(para(15, run(14, t(f"{lead}{num}{a}.{end}"))))
+    elif out and out[-1].endswith("</hp:t></hp:run></hp:p>"):
         out[-1] = out[-1].replace("</hp:t></hp:run></hp:p>", "  끝.</hp:t></hp:run></hp:p>")
+    else:
+        out.append(para(15, run(5, t(" 끝."))))
     return head + out
 
 
-def secpr():
-    s = '<hp:run charPrIDRef="0"><hp:secPr id="" textDirection="HORIZONTAL" spaceColumns="1134"'
-    s += ' tabStop="8000" tabStopVal="4000" tabStopUnit="HWPUNIT" outlineShapeIDRef="0"'
-    s += ' memoShapeIDRef="0" textVerticalWidthHead="0" masterPageCnt="0">'
-    s += '<hp:grid lineGrid="0" charGrid="0" wonggojiFormat="0"/>'
-    s += '<hp:startNum pageStartsOn="BOTH" page="0" pic="0" tbl="0" equation="0"/>'
-    s += '<hp:visibility hideFirstHeader="0" hideFirstFooter="0" hideFirstMasterPage="0"'
-    s += ' border="SHOW_ALL" fill="SHOW_ALL" hideFirstPageNum="0" hideFirstEmptyLine="0" showLineNumber="0"/>'
-    s += '<hp:lineNumberShape restartType="0" countBy="0" distance="0" startNumber="0"/>'
-    s += '<hp:pagePr landscape="WIDELY" width="59528" height="84188" gutterType="LEFT_ONLY">'
-    s += '<hp:margin header="2835" footer="2835" gutter="0" left="5669" right="5669" top="4252" bottom="4252"/>'
-    s += '</hp:pagePr></hp:secPr><hp:ctrl><hp:colPr id="" type="NEWSPAPER" layout="LEFT" colCount="1"'
-    s += ' sameSz="1" sameGap="0"/></hp:ctrl><hp:ctrl><hp:pageNum pos="BOTTOM_CENTER" formatType="DIGIT"'
-    s += ' sideChar="-"/></hp:ctrl></hp:run>'
-    return s
-
-
-def build(md, path):
-    ps = body(md)
-    ps[0] = ps[0].replace("<hp:run charPrIDRef", secpr() + "<hp:run charPrIDRef", 1)
-    sec = X + f"<hs:sec {NS}>" + "".join(ps) + "</hs:sec>"
+def parts(md):
+    sec = X + f"<hs:sec {NS}>" + "".join(body(md)) + "</hs:sec>"
     ver = X + '<hv:HCFVersion xmlns:hv="http://www.hancom.co.kr/hwpml/2011/version"'
     ver += ' tagetApplication="WORDPROCESSOR" major="5" minor="1" micro="1" buildNumber="0" os="1"'
     ver += ' xmlVersion="1.5" application="Hancom Office Hangul" appVersion="12, 0, 0, 0"/>'
@@ -415,18 +583,45 @@ def build(md, path):
         ("META-INF/container.xml", con),
         ("META-INF/manifest.xml", man),
     ]
+    return files
+
+
+def build(md, path):
     with zipfile.ZipFile(path, "w") as z:
-        for name, data in files:
+        for name, data in parts(md):
             how = zipfile.ZIP_STORED if name == "mimetype" else zipfile.ZIP_DEFLATED
             z.writestr(zipfile.ZipInfo(name), data, how)
     return path
+
+
+SAMPLE = """
+제목: 견본 운영 계획(안)
+부서: ○○중학교 ○○부
+# 목적
+- 견본 목적 함양
+# 세부 추진 계획
+## 운영 개요
+- 일　　시: 2027. 4. 21.(수) 14:00
+- 장　　소: ○○실
+※ 참고 한 줄
+## 추진 일정
+| 구분 | 일정 | 내용 |
+|---|---|---|
+| 준비 | 4. 1.(목) | 안내<br>점검 |
+# 기대 효과
+- 견본 효과
+붙임: 견본 서식 1부
+"""
 
 
 name = "계획안.hwpx"
 for d in ("/mnt/data", "/mnt/user-data/outputs"):
     if os.path.isdir(d):
         name = d + "/계획안.hwpx"
-print("만듦:", build(MD, name))
+if zlib.crc32("".join(x[1] for x in parts(SAMPLE)).encode()) != 1855889422:
+    print("양식 틀 오타: 코드를 옮기다 틀렸습니다. 코드를 한 글자도 바꾸지 말고 처음부터 그대로 다시 실행하세요.")
+else:
+    print("양식 확인 통과. 만듦:", build(MD, name))
 ```
 
-[실행 도구가 없을 때만] 이 채팅에 파이썬 실행 도구가 정말 없으면, 채운 MD 칸 내용만 코드 블록 하나로 주고 「https://paper.5e.ai.kr/preview/make/ 에 붙여 넣으면 한글 파일을 받을 수 있어요」라고 안내한다.
+[중요] 「실행 도구가 없다」고 미리 판단하지 말고 반드시 코드 실행 도구로 먼저 실행한다. 실행했는데 오류로 끝내 파일을 못 만들었을 때에만, 채운 MD 칸 내용을 코드 블록 하나로 주고 「https://paper.5e.ai.kr/preview/make/ 에 붙여 넣으면 한글 파일을 받을 수 있어요」라고 안내한다.
