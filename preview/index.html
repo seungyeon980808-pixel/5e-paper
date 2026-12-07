@@ -497,7 +497,7 @@ function track(name, params) { try { if (GA_ID) gtag('event', name, params || {}
 <div class="dock" id="dock" role="dialog" aria-modal="true" aria-label="다른 도구">
   <div class="grip"></div>
   <div class="dsec"><h3>이 프로그램</h3><div class="pv">5E_공문서<i>0.2.0 프리뷰</i></div>
-    <ul><li>질문에 답하면 프롬프트가 만들어져요. <b>아무 AI 채팅</b>(Claude·ChatGPT·제미나이)에 붙여 넣으면 미리보기가 나오고, 거기서 한글 파일을 받아요. 지금은 계획안만 되고, 다른 문서·내 양식 폴더는 <b>Claude 데스크톱 앱</b>으로 만들어요.</li>
+    <ul><li>질문에 답하면 프롬프트가 만들어져요. <b>아무 AI 채팅</b>(Claude·ChatGPT·제미나이)에 붙여 넣으면 한글 파일이 바로 나와요. 지금은 계획안만 되고, 다른 문서·내 양식 폴더는 <b>Claude 데스크톱 앱</b>으로 만들어요.</li>
     <li>폴더의 <b>파일 이름만</b> 읽고 이 페이지 밖으로 보내지 않아요. 페이지를 고치려고 방문 수와 <b>익명 사용 통계</b>(어느 단계까지 갔는지·어떤 단추를 눌렀는지)만 봅니다. 적은 글·파일 이름은 보내지 않아요. 개인정보가 담긴 자료는 빼 주세요.</li>
     <li class="vline">방문 <span id="vToday">…</span></li></ul></div>
   <div class="dsec"><h3>만든 사람</h3><div class="who2"><span><b>박승연</b><small>서울특별시교육청 교사 · <a href="https://www.instagram.com/iwatpt" target="_blank" rel="noopener">인스타 @iwatpt</a> · <a href="https://www.threads.com/@iwatpt" target="_blank" rel="noopener">스레드</a></small></span><a href="https://www.psy.ai.kr/" target="_blank" rel="noopener">개인 페이지 ›</a></div></div>
@@ -745,7 +745,7 @@ function render() {
       <ol class="steps3">
         <li><span class="n">1</span><div><b>질문 8개에 답해요</b><small>1~2분 · 모르면 비워도 돼요</small></div></li>
         <li><span class="n">2</span><div><b>AI 채팅에 붙여 넣어요</b><small>Claude·ChatGPT·제미나이, 무료도 돼요</small></div></li>
-        <li><span class="n">3</span><div><b>미리보기를 고쳐 한글 파일로</b><small>「한글 파일 만들기」를 누르면 내려받아요</small></div></li>
+        <li><span class="n">3</span><div><b>한글 파일을 바로 받아요</b><small>답에 나온 파일을 누르면 내려받아요</small></div></li>
       </ol>
       ${histBlock()}
       <div class="maker abs">서울특별시교육청 교사 박승연</div>`;
@@ -1130,7 +1130,7 @@ function done() {
     saveRun();
     setGo('프롬프트 복사', false, copyAI);
     return `<h1 class="dn-h" style="margin-bottom:0">이제 AI 채팅에<br>붙여 넣기만 하면 돼요</h1>
-      <p class="hint dn-ai">어떤 AI든, 무료 계정이어도 돼요. 답에 문서 미리보기와 <b>「한글 파일 만들기」</b>가 나와요.</p>
+      <p class="hint dn-ai">어떤 AI든, 무료 계정이어도 돼요. 붙여 넣으면 <b>한글 파일이 바로 나와요</b>.</p>
       <div class="pbox" id="promptTxt" hidden></div>
       <div class="dn-old" id="oldWay" hidden>${steps(1)}<div class="dn-row"><button class="sbtn press" id="oldCopy" type="button">Claude Code용 복사</button><span>내 양식 파일·참고 폴더를 쓸 때</span></div></div>
       <div class="dn-more"><button class="linkbtn" id="showP" type="button">프롬프트 보기</button><span>·</span><button class="linkbtn" id="oldOpen" type="button">Claude Code로 만들기</button><span>·</span><button class="linkbtn" id="restart" type="button">처음으로</button></div>`;

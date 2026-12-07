@@ -1,4 +1,4 @@
-학교 「계획안」 공문서 미리보기를 만들어 줘. 아래 설문 답, 꼴, 틀을 써.
+[파이썬 실행 요청] 아래 [코드]의 MD 칸을 채워 파이썬 코드 실행 도구로 바로 실행하고, 만들어진 계획안.hwpx 파일을 내려받게 줘. 설명보다 실행이 먼저다.
 
 [설문 답]
 - 문서 제목: {{제목}}
@@ -18,14 +18,11 @@
    - 목적은 명사형(~ 함양)으로, 방침은 ~함으로 끝맺는다.
    - 붙임은 「붙임: 연수 일정표 1부」처럼 한 줄에 하나씩 쓴다. 여럿이면 「붙임:」 줄을 여러 번 쓰고, 번호·마침표·「끝.」은 붙이지 않는다(한글 파일을 만들 때 저절로 붙는다).
    - 표에 채울 줄이 없으면 그 절을 통째로 뺀다(머리 줄만 있는 표 금지).
-2. 그 마크다운을 아래 「틀」의 <script type="text/markdown" id="md"> 와 </script> 사이에 넣는다(틀에 있던 예시 3줄은 지운다).
-   틀의 나머지는 한 글자도 바꾸지 않는다. 줄이거나 다듬거나 주석·설명·라이브러리를 더하지 않는다. md 칸만 바꾼 틀 전체가 답이다.
-3. 완성한 HTML을 아티팩트(또는 캔버스)로 실행해 미리보기로 보여 준다.
-   미리보기를 할 수 없으면 .html 파일로 내려받게 주고, 그것도 안 되면 HTML 전체를 코드 블록 하나로 준다.
-   코드 블록으로 줬다면 「이 코드 블록을 통째로 복사해 https://paper.5e.ai.kr/preview/make/ 의 「내용 붙여 넣기」 칸에 붙여 넣으면 한글 파일을 받을 수 있어요」라고 안내한다.
-4. 답 끝에 ○○로 남긴 「채울 곳」을 짧게 적고, 「미리보기에서 글을 눌러 고친 뒤 '한글 파일 만들기'를 누르세요」라고 한 줄 안내한다.
-   이어서 「단추가 안 열리면 '내용 복사'를 눌러 https://paper.5e.ai.kr/preview/make/ 의 붙여 넣기 칸에 넣으세요」라고 한 줄 더 안내한다.
-
+2. 아래 「코드」의 MD = """ 와 """ 사이(지금은 「여기에 계획안」 한 줄)를 1의 마크다운으로 바꾼다.
+   코드의 나머지는 한 글자도 바꾸지 않는다. 줄이거나 다듬거나 다시 쓰지 않는다. 다른 라이브러리도 쓰지 않는다(표준 라이브러리만으로 돈다).
+3. 파이썬 코드 실행 도구로 그 코드를 그대로 실행한다. 「만듦: …계획안.hwpx」가 찍히면 그 파일을 내려받을 수 있게 링크·파일로 준다.
+   오류가 나면 MD 칸만 다시 살펴 고치고 다시 실행한다(코드 본문은 고치지 않는다).
+4. 답 끝에 ○○로 남긴 「채울 곳」을 짧게 적는다.
 [꼴]
 제목: 20○○학년도 ○○○○ 운영 계획(안)
 부서: ○○중학교 ○○부
@@ -54,86 +51,382 @@
 붙임: … 1부
 (필요하면 ## 절·※ 참고 줄을 더하고, 필요 없는 절은 뺀다. 표 한 칸에 두 줄은 <br>.)
 
-[틀]
-```html
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>계획안 미리보기</title>
-<script type="text/markdown" id="md">
-제목: 20○○학년도 ○○○○ 운영 계획(안)
-부서: ○○중학교 ○○부
-# 목적
-- ○○○○ 함양
-</script>
-<style>
-body{margin:0;background:#e9e9e9}
-#bar{position:sticky;top:0;z-index:1;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 12px;background:#fff;border-bottom:1px solid #ccc;font:13px/1.4 system-ui,sans-serif;color:#666}
-#bar span{flex:1;min-width:9em}
-#bar a,#bar button{font:inherit;padding:4px 10px;border:1px solid #bbb;border-radius:6px;background:#fff;color:#111;text-decoration:none;cursor:pointer}
-#bar a{background:#1f3a5f;border-color:#1f3a5f;color:#fff}
-#cp{display:none;width:100%;height:7em;font:12px monospace}
-#doc{width:210mm;box-sizing:border-box;margin:12px auto;padding:25mm 20mm;background:#fff;box-shadow:0 1px 4px #0003;color:#000;font:14pt/1.6 "휴먼명조","HCR Batang","함초롬바탕",Batang,"바탕",AppleMyungjo,"Nanum Myeongjo","Noto Serif KR","Noto Serif CJK KR",serif;text-align:justify;word-break:keep-all}
-#doc p{margin:0}
-.t,.c,.s{font-family:"HY헤드라인M","HYHeadLine M","Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-weight:700}
-table,.n{font-family:"맑은 고딕","Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif}
-.t{border-top:1mm solid #1F6FB2;border-bottom:.7mm solid #000;padding:3pt 3.4pt;min-height:36pt;box-sizing:border-box;font-size:22pt;line-height:30pt;text-align:center}
-.d{text-align:right!important;font-size:13pt;margin-bottom:20pt!important}
-.c,.s{display:flex;margin:14pt 0 3pt;line-height:1.3}.d+.c{margin-top:0}.c+.s{margin-top:15pt}
-.c b,.s b{font-weight:inherit;color:#fff;text-align:center}
-.c b{flex:0 0 32pt;background:#1F6FB2;font-size:16pt;line-height:29pt}
-.c span{flex:1;background:#EEF3FA;outline:.12mm solid #9DB4D6;outline-offset:-.12mm;font-size:18pt;line-height:29pt;padding-left:12pt}
-.s b{flex:0 0 26pt;background:#1F3864;font-size:14pt;line-height:23pt}
-.s span{width:200pt;border-bottom:.4mm solid #1F3864;font-size:15pt;line-height:23pt;padding-left:11pt}
-.i{padding-left:29pt;text-indent:-15pt}.i::before{content:"◦ "}
-.p{padding-left:26pt;text-indent:-26pt}.p::before{content:"❍ "}
-.u{padding-left:43pt;text-indent:-13pt}.u::before{content:"- "}
-.n{padding-left:44pt;text-indent:-15pt;font-size:12.5pt;line-height:1.5}
-.w{margin:2pt 0 3pt;overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:12pt;line-height:1.3}
-td,th{border:.12mm solid #000;height:23pt;padding:0 3.4pt;text-align:center}
-th{background:#E7EEF8;border-bottom:2.2pt double #000}
-td.L{text-align:left}
-.a{font-weight:700;white-space:pre-wrap}.a:first-of-type,.n+.a,.w+.a,.i+.a,.p+.a,.u+.a{margin-top:6pt!important}
-.a::before{content:attr(data-p)}.a::after{content:attr(data-q)}.e::after{content:"  끝.";white-space:pre}
-mark{background:#fff27a}[contenteditable]:focus{outline:2px solid #9bb7e0}
-@media(max-width:600px){#bar span{display:none}#doc{margin:8px auto}}
-</style>
-<div id="bar"><span>글을 눌러 바로 고칠 수 있어요</span><a id="go" target="_blank" rel="noopener">한글 파일 만들기</a><button id="cb">내용 복사</button><textarea id="cp" readonly></textarea></div>
-<div id="doc"></div>
-<script>
-const $=i=>document.getElementById(i),D=$('doc'),R='ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩ',ce=t=>document.createElement(t);
-const hl=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/&lt;br>/gi,'<br>').replace(/○+/g,'<mark>$&</mark>');
-const ed=e=>{e.contentEditable=true;return e},vis=s=>[...s].reduce((a,c)=>a+(c.codePointAt(0)<8192?.55:1),0);
-function add(t,k,x,c){const e=ed(ce(t));e.dataset.k=k;e.className=c||'';e.innerHTML=hl(x);D.append(e);return e}
-function box(k,c,n,x){const e=ce('div'),b=ce('b'),s=ed(ce('span'));e.dataset.k=k;e.className=c;b.textContent=n;s.innerHTML=hl(x);e.append(b,s);D.append(e)}
-let a=0,b=0,ch='';const L=$('md').textContent.replace(/^\s*\n/,'').trimEnd().split('\n');
-for(let i=0;i<L.length;i++){const r=L[i],l=r.trim().replace(/\*\*(.+?)\*\*/g,'$1');let m;if(!l||l=='---'||l.startsWith('```'))continue;
- if(l[0]=='|'){const w=ce('div'),T=ce('table'),G=[];w.className='w';w.dataset.k='tb';
-  for(;i<L.length&&L[i].trim()[0]=='|';i++){const c=L[i].trim().replace(/^\||\|$/g,'').split('|').map(x=>x.trim());if(c.every(x=>/^[\s:-]*$/.test(x)))continue;G.push(c)}
-  i--;const n=Math.max(...G.map(r=>r.length)),W=[];G.forEach(r=>{while(r.length<n)r.push('')});
-  for(let j=0;j<n;j++){const v=G.flatMap(r=>r[j].split(/<br>/i)).map(vis),x=Math.max(...v);W.push(Math.min(Math.max(vis(G[0][j])+1.5,Math.min(x,8)+2.5,x*.6),22))}
-  const S=W.reduce((p,q)=>p+q),lf=/금액|단가|수량/.test(G[0].join())||G.slice(1).some(r=>[...r[n-1]].length>18);
-  T.innerHTML='<colgroup>'+W.map(x=>`<col style="width:${x/S*100}%">`).join('')+'</colgroup>';
-  G.forEach((r,j)=>{const tr=T.insertRow();r.forEach((c,q)=>{const d=ed(ce(j?'td':'th'));if(j&&q==n-1&&lf)d.className='L';d.innerHTML=hl(c);tr.append(d)})});
-  w.append(T);D.append(w)}
- else if(m=l.match(/^제목\s*[:：]\s*(.*)/))add('div','제목: ',m[1],'t');
- else if(m=l.match(/^부서\s*[:：]\s*(.*)/))add('p','부서: ',m[1],'d');
- else if(m=l.match(/^##\s+(.*)/))box('## ','s',++b,m[1]);
- else if(m=l.match(/^#\s+(.*)/)){b=0;ch=m[1];box('# ','c',R[a++],[...ch].length<4&&!/ /.test(ch)?[...ch].join(' '):ch)}
- else if(m=l.match(/^붙임\s*[:：]?\s*(.*)/))m[1].split(/<br>|\s+(?=\d+\.\s)/i).forEach(x=>add('p','붙임: ',x.replace(/^\d+[.)]\s*/,'').replace(/[\s.]*(끝\.?)?\s*$/,''),'a'));
- else if(l[0]=='※')add('p','',l,'n');
- else{m=l.match(/^(?:[-*•◦❍○]|\d+[.)])\s*(.+)$/);const t=m?m[1]:l,s=r.length-r.trimStart().length>1;
-  add('p',s?'  - ':m?'- ':'',t,s?'u':!b&&/목\s*적|기대\s*효과|추진\s*배경|필요성/.test(ch)?'p':'i')}}
-const A=D.querySelectorAll('.a');A.forEach((e,k)=>{const n=A.length>1;e.dataset.p=(k?'　　  ':'붙임  ')+(n?k+1+'. ':'');e.dataset.q='.'+(k==A.length-1?'  끝.':'')});
-if(!A.length){const z=[...D.querySelectorAll('[contenteditable]')].pop();z&&z.classList.add('e')}
-const tx=e=>e.innerText.trim();
-function md(){return[...D.children].map(e=>{const k=e.dataset.k;
- if(k=='tb')return[...e.querySelectorAll('tr')].map((r,j)=>'| '+[...r.cells].map(c=>tx(c).replace(/\n+/g,'<br>').replace(/\|/g,'/')).join(' | ')+' |'+(j?'':'\n|'+'---|'.repeat(r.cells.length))).join('\n');
- let t=tx(e.querySelector('span')||e).replace(/\s*\n\s*/g,' ');if(k=='# ')t=t.replace(/^(\S)(?: (\S))(?: (\S))?$/,'$1$2$3');
- return(k=='# '?'\n':'')+k+t}).join('\n').trim()+'\n'}
-function b64(s){let r='';new TextEncoder().encode(s).forEach(c=>r+=String.fromCharCode(c));return btoa(r).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
-const go=$('go'),cb=$('cb'),cp=$('cp'),up=()=>go.href='https://paper.5e.ai.kr/preview/make/#d='+b64(md()),fit=()=>D.style.zoom=Math.min(1,(document.documentElement.clientWidth-16)/794);
-up();fit();onresize=fit;go.onclick=up;D.addEventListener('input',up);
-D.addEventListener('focusout',e=>{const t=e.target,c=/T[DH]/.test(t.tagName);if(t.isContentEditable)t.innerHTML=hl(tx(t).replace(/\s*\n\s*/g,c?'<br>':' '))});
-cb.onclick=async()=>{const s=md();try{await navigator.clipboard.writeText(s);cb.textContent='복사됨'}
- catch(e){cp.value=s;cp.style.display='block';cp.focus();cp.select();cb.textContent=document.execCommand('copy')?'복사됨':'아래 글을 복사하세요'}};
-</script>
+[코드]
+```python
+import os, zipfile
+
+MD = """
+여기에 계획안
+"""
+
+HP = "http://www.hancom.co.kr/hwpml/2011/"
+NS = f'xmlns:hp="{HP}paragraph" xmlns:hs="{HP}section" xmlns:hc="{HP}core" xmlns:hh="{HP}head"'
+X = '<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>'
+FONTS = ["휴먼명조", "HY헤드라인M", "맑은 고딕"]
+LANGS = ["HANGUL", "LATIN", "HANJA", "JAPANESE", "OTHER", "SYMBOL", "USER"]
+ROMAN = "ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩ"
+K = "#000000"
+L1 = ("SOLID", "0.12", K)
+BF = {
+    "none": (None, None, None, None, None),
+    "cell": (L1, L1, L1, L1, None),
+    "head": (L1, L1, L1, ("DOUBLE_SLIM", "0.5", K), "#E7EEF8"),
+    "chno": (("SOLID", "0.12", "#1F6FB2"),) * 4 + ("#1F6FB2",),
+    "chnm": (("SOLID", "0.12", "#9DB4D6"),) * 4 + ("#EEF3FA",),
+    "scno": (("SOLID", "0.12", "#1F3864"),) * 4 + ("#1F3864",),
+    "scnm": (None, None, None, ("SOLID", "0.4", "#1F3864"), None),
+    "title": (None, None, ("SOLID", "1.0", "#1F6FB2"), ("SOLID", "0.7", K), None),
+}
+CP = {
+    "body": (14, 0, 0, K),
+    "title": (22, 1, 0, K),
+    "org": (13, 0, 0, K),
+    "chno": (16, 1, 0, "#FFFFFF"),
+    "chnm": (18, 1, 0, K),
+    "scno": (14, 1, 0, "#FFFFFF"),
+    "scnm": (15, 1, 0, K),
+    "th": (12, 2, 1, K),
+    "td": (12, 2, 0, K),
+    "note": (12.5, 2, 0, K),
+    "gap": (6, 0, 0, K),
+    "att": (14, 0, 1, K),
+}
+PP = {
+    "body": ("JUSTIFY", 160, 0, 0, 0, 0, 0),
+    "center": ("CENTER", 130, 0, 0, 0, 0, 0),
+    "right": ("RIGHT", 160, 0, 0, 0, 600, 0),
+    "box": ("JUSTIFY", 130, 0, 0, 900, 300, 1),
+    "big": ("JUSTIFY", 160, 0, -2600, 0, 0, 0),
+    "item": ("JUSTIFY", 160, 1400, -1500, 0, 0, 0),
+    "sub": ("JUSTIFY", 160, 3000, -1300, 0, 0, 0),
+    "note": ("JUSTIFY", 150, 2900, -1500, 0, 0, 0),
+    "cellc": ("CENTER", 130, 0, 0, 0, 0, 0),
+    "celll": ("LEFT", 130, 0, 0, 0, 0, 0),
+    "gap": ("JUSTIFY", 100, 0, 0, 0, 0, 0),
+    "tbl": ("CENTER", 100, 0, 0, 200, 300, 0),
+}
+IB = {k: i + 1 for i, k in enumerate(BF)}
+IC = {k: i for i, k in enumerate(CP)}
+IP = {k: i for i, k in enumerate(PP)}
+W = 48190
+NL = chr(10)
+TID = [1000]
+
+
+def esc(s):
+    return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def side(n, v):
+    t, w, c = v or ("NONE", "0.1", K)
+    return f'<hh:{n}Border type="{t}" width="{w} mm" color="{c}"/>'
+
+
+def seven(tag, val):
+    return f"<hh:{tag} " + " ".join(f'{x.lower()}="{val}"' for x in LANGS) + "/>"
+
+
+def header():
+    fonts = ""
+    for x in LANGS:
+        fonts += f'<hh:fontface lang="{x}" fontCnt="3">'
+        for i, f in enumerate(FONTS):
+            fonts += f'<hh:font id="{i}" face="{f}" type="TTF" isEmbedded="0"/>'
+        fonts += "</hh:fontface>"
+    bfs = ""
+    for k, v in BF.items():
+        bfs += f'<hh:borderFill id="{IB[k]}" threeD="0" shadow="0" centerLine="NONE" breakCellSeparateLine="0">'
+        bfs += '<hh:slash type="NONE" Crooked="0" isCounter="0"/>'
+        bfs += '<hh:backSlash type="NONE" Crooked="0" isCounter="0"/>'
+        bfs += side("left", v[0]) + side("right", v[1]) + side("top", v[2]) + side("bottom", v[3])
+        bfs += f'<hh:diagonal type="SOLID" width="0.1 mm" color="{K}"/>'
+        if v[4]:
+            bfs += f'<hc:fillBrush><hc:winBrush faceColor="{v[4]}" hatchColor="{K}" alpha="0"/></hc:fillBrush>'
+        bfs += "</hh:borderFill>"
+    cps = ""
+    for k, (sz, f, b, col) in CP.items():
+        cps += f'<hh:charPr id="{IC[k]}" height="{int(sz * 100)}" textColor="{col}" shadeColor="none"'
+        cps += ' useFontSpace="0" useKerning="0" symMark="NONE" borderFillIDRef="1">'
+        cps += seven("fontRef", f) + seven("ratio", 100) + seven("spacing", 0)
+        cps += seven("relSz", 100) + seven("offset", 0)
+        if b:
+            cps += "<hh:bold/>"
+        cps += f'<hh:underline type="NONE" shape="SOLID" color="{K}"/>'
+        cps += f'<hh:strikeout shape="NONE" color="{K}"/><hh:outline type="NONE"/>'
+        cps += '<hh:shadow type="NONE" color="#C0C0C0" offsetX="10" offsetY="10"/></hh:charPr>'
+    pps = ""
+    for k, (a, ls, le, ind, pv, nx, kw) in PP.items():
+        pps += f'<hh:paraPr id="{IP[k]}" tabPrIDRef="0" condense="0" fontLineHeight="0"'
+        pps += ' snapToGrid="1" suppressLineNumbers="0" checked="0">'
+        pps += f'<hh:align horizontal="{a}" vertical="BASELINE"/>'
+        pps += '<hh:heading type="NONE" idRef="0" level="0"/>'
+        pps += '<hh:breakSetting breakLatinWord="KEEP_WORD" breakNonLatinWord="KEEP_WORD"'
+        pps += f' widowOrphan="0" keepWithNext="{kw}" keepLines="0" pageBreakBefore="0" lineWrap="BREAK"/>'
+        pps += '<hh:autoSpacing eAsianEng="0" eAsianNum="0"/>'
+        pps += f'<hh:margin><hc:intent value="{ind}" unit="HWPUNIT"/>'
+        pps += f'<hc:left value="{le}" unit="HWPUNIT"/><hc:right value="0" unit="HWPUNIT"/>'
+        pps += f'<hc:prev value="{pv}" unit="HWPUNIT"/><hc:next value="{nx}" unit="HWPUNIT"/></hh:margin>'
+        pps += f'<hh:lineSpacing type="PERCENT" value="{ls}" unit="HWPUNIT"/>'
+        pps += '<hh:border borderFillIDRef="1" offsetLeft="0" offsetRight="0" offsetTop="0"'
+        pps += ' offsetBottom="0" connect="0" ignoreMargin="0"/></hh:paraPr>'
+    h = X + f'<hh:head {NS} version="1.5" secCnt="1">'
+    h += '<hh:beginNum page="1" footnote="1" endnote="1" pic="1" tbl="1" equation="1"/><hh:refList>'
+    h += f'<hh:fontfaces itemCnt="7">{fonts}</hh:fontfaces>'
+    h += f'<hh:borderFills itemCnt="{len(BF)}">{bfs}</hh:borderFills>'
+    h += f'<hh:charProperties itemCnt="{len(CP)}">{cps}</hh:charProperties>'
+    h += '<hh:tabProperties itemCnt="1"><hh:tabPr id="0" autoTabLeft="0" autoTabRight="0"/></hh:tabProperties>'
+    h += f'<hh:paraProperties itemCnt="{len(PP)}">{pps}</hh:paraProperties>'
+    h += '<hh:styles itemCnt="1"><hh:style id="0" type="PARA" name="바탕글" engName="Normal"'
+    h += ' paraPrIDRef="0" charPrIDRef="0" nextStyleIDRef="0" langID="1042" lockForm="0"/></hh:styles>'
+    h += '</hh:refList><hh:compatibleDocument targetProgram="HWP201X"><hh:layoutCompatibility/>'
+    h += '</hh:compatibleDocument><hh:docOption><hh:linkinfo path="" pageInherit="1" footnoteInherit="0"/>'
+    h += "</hh:docOption></hh:head>"
+    return h
+
+
+def para(pp, cp, text="", inner=""):
+    t = f"<hp:t>{esc(text)}</hp:t>" if text else ""
+    p = f'<hp:p id="0" paraPrIDRef="{IP[pp]}" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0">'
+    return p + f'<hp:run charPrIDRef="{IC[cp]}">{inner}{t}</hp:run></hp:p>'
+
+
+def table(rows, widths, grid, h, pad):
+    TID[0] += 1
+    out = ""
+    for r, row in enumerate(rows):
+        out += "<hp:tr>"
+        for c, (txt, cp, pp, bf) in enumerate(row):
+            ps = "".join(para(pp, cp, x) for x in str(txt).split(NL))
+            hd = 1 if r == 0 and grid else 0
+            out += f'<hp:tc name="" header="{hd}" hasMargin="1" protect="0" editable="0" dirty="0"'
+            out += f' borderFillIDRef="{IB[bf]}"><hp:subList id="" textDirection="HORIZONTAL"'
+            out += ' lineWrap="BREAK" vertAlign="CENTER" linkListIDRef="0" linkListNextIDRef="0"'
+            out += ' textWidth="0" textHeight="0" hasTextRef="0" hasNumRef="0">'
+            out += f'{ps}</hp:subList><hp:cellAddr colAddr="{c}" rowAddr="{r}"/>'
+            out += '<hp:cellSpan colSpan="1" rowSpan="1"/>'
+            out += f'<hp:cellSz width="{widths[c]}" height="{h}"/>'
+            out += f'<hp:cellMargin left="340" right="340" top="{pad}" bottom="{pad}"/></hp:tc>'
+        out += "</hp:tr>"
+    t = f'<hp:tbl id="{TID[0]}" zOrder="0" numberingType="TABLE" textWrap="TOP_AND_BOTTOM"'
+    t += ' textFlow="BOTH_SIDES" lock="0" dropcapstyle="None" pageBreak="CELL" repeatHeader="1"'
+    t += f' rowCnt="{len(rows)}" colCnt="{len(rows[0])}" cellSpacing="0" borderFillIDRef="1" noAdjust="0">'
+    t += f'<hp:sz width="{sum(widths)}" widthRelTo="ABSOLUTE" height="{h * len(rows)}"'
+    t += ' heightRelTo="ABSOLUTE" protect="0"/>'
+    t += '<hp:pos treatAsChar="1" affectLSpacing="0" flowWithText="1" allowOverlap="0"'
+    t += ' holdAnchorAndSO="0" vertRelTo="PARA" horzRelTo="PARA" vertAlign="TOP" horzAlign="LEFT"'
+    t += ' vertOffset="0" horzOffset="0"/>'
+    t += '<hp:outMargin left="0" right="0" top="0" bottom="0"/>'
+    t += '<hp:inMargin left="283" right="283" top="200" bottom="200"/>'
+    return t + out + "</hp:tbl>"
+
+
+def vis(s):
+    return sum(0.55 if ord(ch) < 8192 else 1 for ch in s)
+
+
+def after_colon(s, word):
+    if not s.startswith(word):
+        return None
+    rest = s[len(word):].strip()
+    if rest[:1] in (":", "："):
+        return rest[1:].strip()
+    return rest if word == "붙임" else None
+
+
+def drop_number(s, most=2):
+    s = s.strip()
+    k = len(s) - len(s.lstrip("0123456789"))
+    if 0 < k <= most and s[k:k + 1] in (".", ")") and s[k + 1:].strip():
+        return s[k + 1:].strip()
+    return s
+
+
+def is_rule(r):
+    return set(r) <= set("|:- ")
+
+
+def make_table(rows):
+    rows = [r.strip("|").split("|") for r in rows if not is_rule(r)]
+    rows = [[c.strip().replace("<br>", NL) for c in r] for r in rows]
+    n = max(len(r) for r in rows)
+    rows = [r + [""] * (n - len(r)) for r in rows]
+    ww = []
+    for j in range(n):
+        mx = max(vis(x) for r in rows for x in r[j].split(NL))
+        ww.append(min(max(vis(rows[0][j]) + 1.5, min(mx, 8) + 2.5, mx * 0.6), 22))
+    wid = [int(W * w / sum(ww)) for w in ww]
+    money = any(w in c for c in rows[0] for w in ("금액", "단가", "수량"))
+    longlast = any(len(r[-1]) > 18 for r in rows[1:])
+    cells = [[(x, "th", "cellc", "head") for x in rows[0]]]
+    for r in rows[1:]:
+        line = []
+        for j, x in enumerate(r):
+            left = j == n - 1 and (money or longlast)
+            line.append((x, "td", "celll" if left else "cellc", "cell"))
+        cells.append(line)
+    return para("tbl", "td", inner=table(cells, wid, True, 2300, 420))
+
+
+def is_purpose(name):
+    t = name.replace(" ", "")
+    return any(w in t for w in ("목적", "기대효과", "추진배경", "필요성"))
+
+
+def heading(s):
+    n = len(s) - len(s.lstrip("#"))
+    t = s[n:].strip()
+    if t[:1] and t[:1] in ROMAN:
+        t = t.lstrip(ROMAN)
+        if t[:1] == ".":
+            t = t[1:]
+    else:
+        k = len(t) - len(t.lstrip("0123456789"))
+        if k and t[k:k + 1] == ".":
+            t = t[k + 1:]
+    return n, t.strip()
+
+
+def body(md):
+    meta, out, atts = {}, [], []
+    ch, sc, chname = 0, 0, ""
+    lines = md.strip().split(NL)
+    i = 0
+    while i < len(lines):
+        raw = lines[i]
+        i += 1
+        s = raw.strip().replace("**", "")
+        if not s or s.startswith("`" * 3) or s == "---":
+            continue
+        got = False
+        for word in ("제목", "부서"):
+            v = after_colon(s, word)
+            if v:
+                meta[word] = v
+                got = True
+        if got:
+            continue
+        v = after_colon(s, "붙임")
+        if v:
+            for a in v.split("<br>"):
+                a = drop_number(a).rstrip(". ")
+                if a:
+                    atts.append(a)
+            continue
+        if s.startswith("|"):
+            rows = [s]
+            while True:
+                k = i
+                while k < len(lines) and not lines[k].strip():
+                    k += 1
+                if k < len(lines) and lines[k].strip().startswith("|"):
+                    rows.append(lines[k].strip())
+                    i = k + 1
+                else:
+                    break
+            out.append(make_table(rows))
+            continue
+        if s.startswith("#"):
+            n, name = heading(s)
+            if n == 1:
+                ch += 1
+                sc = 0
+                chname = name
+                nm = " ".join(name) if len(name) <= 3 and " " not in name else name
+                row = [(ROMAN[ch - 1], "chno", "cellc", "chno"), (" " + nm, "chnm", "celll", "chnm")]
+                out.append(para("box", "body", inner=table([row], [3200, W - 3200], False, 2900, 200)))
+            else:
+                sc += 1
+                row = [(str(sc), "scno", "cellc", "scno"), (" " + name, "scnm", "celll", "scnm")]
+                out.append(para("box", "body", inner=table([row], [2600, 20000], False, 2300, 150)))
+            continue
+        ind = len(raw) - len(raw.lstrip())
+        if s.startswith("※"):
+            out.append(para("note", "note", "※ " + s.lstrip("※ ").strip()))
+            continue
+        txt = s
+        if s[:1] in "-*•◦❍○" and s[1:].strip():
+            txt = s[1:].strip()
+        elif drop_number(s, 99) != s:
+            txt = drop_number(s, 99)
+        if ind >= 2:
+            out.append(para("sub", "body", "- " + txt))
+        elif sc == 0 and is_purpose(chname):
+            out.append(para("big", "body", "❍ " + txt))
+        else:
+            out.append(para("item", "body", "◦ " + txt))
+    title = meta.get("제목", "○○ 계획(안)")
+    trow = [(title, "title", "cellc", "title")]
+    head = [para("center", "title", inner=table([trow], [W], False, 3600, 300))]
+    head.append(para("right", "org", meta.get("부서", "○○중학교 ○○부")))
+    if len(atts) == 1:
+        out.append(para("gap", "gap"))
+        out.append(para("body", "att", "붙임  " + atts[0] + ".  끝."))
+    elif atts:
+        out.append(para("gap", "gap"))
+        for k, a in enumerate(atts, 1):
+            lead = "붙임  " if k == 1 else chr(12288) * 2 + "  "
+            end = "  끝." if k == len(atts) else ""
+            out.append(para("body", "att", f"{lead}{k}. {a}.{end}"))
+    elif out:
+        out[-1] = out[-1].replace("</hp:t></hp:run></hp:p>", "  끝.</hp:t></hp:run></hp:p>")
+    return head + out
+
+
+def secpr():
+    s = '<hp:run charPrIDRef="0"><hp:secPr id="" textDirection="HORIZONTAL" spaceColumns="1134"'
+    s += ' tabStop="8000" tabStopVal="4000" tabStopUnit="HWPUNIT" outlineShapeIDRef="0"'
+    s += ' memoShapeIDRef="0" textVerticalWidthHead="0" masterPageCnt="0">'
+    s += '<hp:grid lineGrid="0" charGrid="0" wonggojiFormat="0"/>'
+    s += '<hp:startNum pageStartsOn="BOTH" page="0" pic="0" tbl="0" equation="0"/>'
+    s += '<hp:visibility hideFirstHeader="0" hideFirstFooter="0" hideFirstMasterPage="0"'
+    s += ' border="SHOW_ALL" fill="SHOW_ALL" hideFirstPageNum="0" hideFirstEmptyLine="0" showLineNumber="0"/>'
+    s += '<hp:lineNumberShape restartType="0" countBy="0" distance="0" startNumber="0"/>'
+    s += '<hp:pagePr landscape="WIDELY" width="59528" height="84188" gutterType="LEFT_ONLY">'
+    s += '<hp:margin header="2835" footer="2835" gutter="0" left="5669" right="5669" top="4252" bottom="4252"/>'
+    s += '</hp:pagePr></hp:secPr><hp:ctrl><hp:colPr id="" type="NEWSPAPER" layout="LEFT" colCount="1"'
+    s += ' sameSz="1" sameGap="0"/></hp:ctrl><hp:ctrl><hp:pageNum pos="BOTTOM_CENTER" formatType="DIGIT"'
+    s += ' sideChar="-"/></hp:ctrl></hp:run>'
+    return s
+
+
+def build(md, path):
+    ps = body(md)
+    ps[0] = ps[0].replace("<hp:run charPrIDRef", secpr() + "<hp:run charPrIDRef", 1)
+    sec = X + f"<hs:sec {NS}>" + "".join(ps) + "</hs:sec>"
+    ver = X + '<hv:HCFVersion xmlns:hv="http://www.hancom.co.kr/hwpml/2011/version"'
+    ver += ' tagetApplication="WORDPROCESSOR" major="5" minor="1" micro="1" buildNumber="0" os="1"'
+    ver += ' xmlVersion="1.5" application="Hancom Office Hangul" appVersion="12, 0, 0, 0"/>'
+    hpf = X + '<opf:package xmlns:opf="http://www.idpf.org/2007/opf/" version="" unique-identifier="" id="">'
+    hpf += "<opf:metadata><opf:language>ko</opf:language></opf:metadata><opf:manifest>"
+    hpf += '<opf:item id="header" href="Contents/header.xml" media-type="application/xml"/>'
+    hpf += '<opf:item id="section0" href="Contents/section0.xml" media-type="application/xml"/>'
+    hpf += '</opf:manifest><opf:spine><opf:itemref idref="header" linear="yes"/>'
+    hpf += '<opf:itemref idref="section0" linear="yes"/></opf:spine></opf:package>'
+    con = X + '<ocf:container xmlns:ocf="urn:oasis:names:tc:opendocument:xmlns:container"><ocf:rootfiles>'
+    con += '<ocf:rootfile full-path="Contents/content.hpf" media-type="application/hwpml-package+xml"/>'
+    con += "</ocf:rootfiles></ocf:container>"
+    man = X + '<odf:manifest xmlns:odf="urn:oasis:names:tc:opendocument:xmlns:manifest:1.0"/>'
+    files = [
+        ("mimetype", "application/hwp+zip"),
+        ("version.xml", ver),
+        ("Contents/header.xml", header()),
+        ("Contents/section0.xml", sec),
+        ("Contents/content.hpf", hpf),
+        ("META-INF/container.xml", con),
+        ("META-INF/manifest.xml", man),
+    ]
+    with zipfile.ZipFile(path, "w") as z:
+        for name, data in files:
+            how = zipfile.ZIP_STORED if name == "mimetype" else zipfile.ZIP_DEFLATED
+            z.writestr(zipfile.ZipInfo(name), data, how)
+    return path
+
+
+name = "계획안.hwpx"
+for d in ("/mnt/data", "/mnt/user-data/outputs"):
+    if os.path.isdir(d):
+        name = d + "/계획안.hwpx"
+print("만듦:", build(MD, name))
 ```
+
+[실행 도구가 없을 때만] 이 채팅에 파이썬 실행 도구가 정말 없으면, 채운 MD 칸 내용만 코드 블록 하나로 주고 「https://paper.5e.ai.kr/preview/make/ 에 붙여 넣으면 한글 파일을 받을 수 있어요」라고 안내한다.
