@@ -1,0 +1,117 @@
+학교 「계획안」 공문서 미리보기를 만들어 줘. 아래 설문 답, 꼴, 틀을 써.
+
+[설문 답]
+- 문서 제목: {{제목}}
+- 학교·부서: {{부서}}
+- 일시: {{일시}}
+- 장소: {{장소}}
+- 대상: {{대상}}
+- 하는 일: {{내용}}
+- 예산: {{예산}}
+- 붙임: {{붙임}}
+- 더 할 말: {{기타}}
+
+[할 일]
+1. 설문 답으로 계획안 내용을 아래 「꼴」의 마크다운으로 쓴다.
+   - 설문에 없는 날짜·시각·장소·금액·인원·이름은 지어내지 말고 ○○로 남긴다(세부 시간표도 만들지 않는다).
+   - 날짜는 2027. 4. 21.(수), 시각 14:00, 기간 4. 1.(목)~4. 9.(금)처럼 쓴다.
+   - 목적은 명사형(~ 함양)으로, 방침은 ~함으로 끝맺는다.
+   - 붙임은 「붙임: 연수 일정표 1부」처럼 한 줄에 하나씩 쓴다. 여럿이면 「붙임:」 줄을 여러 번 쓰고, 번호·마침표·「끝.」은 붙이지 않는다(한글 파일을 만들 때 저절로 붙는다).
+   - 표에 채울 줄이 없으면 그 절을 통째로 뺀다(머리 줄만 있는 표 금지).
+2. 그 마크다운을 아래 「틀」의 <script type="text/markdown" id="md"> 와 </script> 사이에 넣는다(틀에 있던 예시 3줄은 지운다).
+   틀의 나머지는 한 글자도 바꾸지 않는다. 줄이거나 다듬거나 주석·설명·라이브러리를 더하지 않는다. md 칸만 바꾼 틀 전체가 답이다.
+3. 완성한 HTML을 아티팩트(또는 캔버스)로 실행해 미리보기로 보여 준다.
+   미리보기를 할 수 없으면 .html 파일로 내려받게 주고, 그것도 안 되면 HTML 전체를 코드 블록 하나로 준다.
+   코드 블록으로 줬다면 「이 코드 블록을 통째로 복사해 https://paper.5e.ai.kr/preview/make/ 의 「내용 붙여 넣기」 칸에 붙여 넣으면 한글 파일을 받을 수 있어요」라고 안내한다.
+4. 답 끝에 ○○로 남긴 「채울 곳」을 짧게 적고, 「미리보기에서 글을 눌러 고친 뒤 '한글 파일 만들기'를 누르세요」라고 한 줄 안내한다.
+   이어서 「단추가 안 열리면 '내용 복사'를 눌러 https://paper.5e.ai.kr/preview/make/ 의 붙여 넣기 칸에 넣으세요」라고 한 줄 더 안내한다.
+
+[꼴]
+제목: 20○○학년도 ○○○○ 운영 계획(안)
+부서: ○○중학교 ○○부
+# 목적
+- …
+# 방침
+- …
+# 세부 추진 계획
+## 운영 개요
+- 행 사 명: …
+- 일　　시: …
+## 추진 일정
+| 구분 | 일정 | 내용 |
+|---|---|---|
+| … | … | … |
+## 역할 분담
+| 구분 | 담당 | 주요 역할 |
+|---|---|---|
+# 소요 예산
+- 총　　액: 금○○○원(금○○○원)
+| 품목 | 수량 | 단가(원) | 금액(원) | 구입 목적 및 용도 |
+|---|---|---|---|---|
+# 기대 효과
+- …
+붙임: … 1부
+붙임: … 1부
+(필요하면 ## 절·※ 참고 줄을 더하고, 필요 없는 절은 뺀다. 표 한 칸에 두 줄은 <br>.)
+
+[틀]
+```html
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>계획안 미리보기</title>
+<script type="text/markdown" id="md">
+제목: 20○○학년도 ○○○○ 운영 계획(안)
+부서: ○○중학교 ○○부
+# 목적
+- ○○○○ 함양
+</script>
+<style>
+body{margin:0;background:#f3f4f6;font:15px/1.7 "Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:#111}
+#bar{position:sticky;top:0;z-index:1;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 12px;background:#fff;border-bottom:1px solid #ddd;font-size:13px;color:#666}
+#bar span{flex:1;min-width:9em}
+#bar a,#bar button{font:inherit;padding:4px 10px;border:1px solid #bbb;border-radius:6px;background:#fff;color:#111;text-decoration:none;cursor:pointer}
+#bar a{background:#1f3a5f;border-color:#1f3a5f;color:#fff}
+#cp{display:none;width:100%;height:7em;font:12px monospace}
+#doc{max-width:760px;margin:12px auto;padding:28px 32px;background:#fff;box-sizing:border-box}
+.t{border:2px solid #111;padding:10px;text-align:center;font-size:21px;font-weight:700}
+.d{text-align:right;margin:6px 0 16px}
+h2{font-size:16px;margin:20px 0 6px;padding:3px 8px;background:#eef1f5;border-left:4px solid #1f3a5f}
+h3{font-size:15px;margin:10px 0 2px}
+h2::before,h3::before{content:attr(data-n) " "}
+p{margin:2px 0}.li{padding-left:1.3em;text-indent:-1.3em}.li::before{content:"○ "}
+.n{font-size:13px;color:#444}.a{margin-top:18px}.a::before{content:"붙임  "}.a+.a{margin-top:0}.a+.a::before{visibility:hidden}
+.w{overflow-x:auto}table{border-collapse:collapse;width:100%;margin:6px 0;font-size:14px}
+td,th{border:1px solid #888;padding:3px 6px;text-align:center}th{background:#f2f2f2}
+mark{background:#fff27a}[contenteditable]:focus{outline:2px solid #9bb7e0}
+@media(max-width:600px){#bar span{display:none}#doc{margin:0;padding:18px 14px}.t{font-size:18px}}
+</style>
+<div id="bar"><span>글을 눌러 바로 고칠 수 있어요</span><a id="go" target="_blank" rel="noopener">한글 파일 만들기</a><button id="cb">내용 복사</button><textarea id="cp" readonly></textarea></div>
+<div id="doc"></div>
+<script>
+const $=i=>document.getElementById(i),D=$('doc'),R='ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩ';
+const hl=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/&lt;br>/gi,'<br>').replace(/○+/g,'<mark>$&</mark>');
+const ed=e=>{e.contentEditable=true;return e};
+function add(t,k,x,c,n){const e=ed(document.createElement(t));e.dataset.k=k;e.className=c||'';if(n)e.dataset.n=n;e.innerHTML=hl(x);D.append(e)}
+let a=0,b=0;const L=$('md').textContent.trim().split('\n');
+for(let i=0;i<L.length;i++){const l=L[i].trim();let m;if(!l)continue;
+ if(l[0]=='|'){const w=document.createElement('div'),T=document.createElement('table');w.className='w';w.dataset.k='tb';let j=0;
+  for(;i<L.length&&L[i].trim()[0]=='|';i++){const r=L[i].trim().replace(/^\||\|$/g,'').split('|');if(r.every(c=>/^[\s:-]*$/.test(c)))continue;
+   const tr=T.insertRow();r.forEach(c=>{const d=ed(document.createElement(j?'td':'th'));d.innerHTML=hl(c.trim());tr.append(d)});j++}
+  i--;w.append(T);D.append(w)}
+ else if(m=l.match(/^제목:\s*(.*)/))add('div','제목: ',m[1],'t');
+ else if(m=l.match(/^부서:\s*(.*)/))add('div','부서: ',m[1],'d');
+ else if(m=l.match(/^##\s+(.*)/))add('h3','## ',m[1],'',++b+'.');
+ else if(m=l.match(/^#\s+(.*)/)){b=0;add('h2','# ',m[1],'',R[a++]+'.')}
+ else if(m=l.match(/^[-*]\s+(.*)/))add('p','- ',m[1],'li');
+ else if(m=l.match(/^붙임:\s*(.*)/))m[1].split(/<br>|\s+(?=\d+\.\s)/i).forEach(x=>add('p','붙임: ',x.replace(/^\d+\.\s*/,'').replace(/[\s.]*(끝\.?)?\s*$/,''),'a'));
+ else add('p','',l,l[0]=='※'?'n':'')}
+const tx=e=>e.innerText.trim();
+function md(){return[...D.children].map(e=>{const k=e.dataset.k;
+ if(k=='tb')return[...e.querySelectorAll('tr')].map((r,j)=>'| '+[...r.cells].map(c=>tx(c).replace(/\n+/g,'<br>').replace(/\|/g,'/')).join(' | ')+' |'+(j?'':'\n|'+'---|'.repeat(r.cells.length))).join('\n');
+ return(k=='# '?'\n':'')+k+tx(e).replace(/\s*\n\s*/g,' ')}).join('\n').trim()+'\n'}
+function b64(s){let r='';new TextEncoder().encode(s).forEach(c=>r+=String.fromCharCode(c));return btoa(r).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+const go=$('go'),cb=$('cb'),cp=$('cp'),up=()=>go.href='https://paper.5e.ai.kr/preview/make/#d='+b64(md());
+up();go.onclick=up;D.addEventListener('input',up);
+D.addEventListener('focusout',e=>{const t=e.target,c=/T[DH]/.test(t.tagName);t.innerHTML=hl(tx(t).replace(/\s*\n\s*/g,c?'<br>':' '))});
+cb.onclick=async()=>{const s=md();try{await navigator.clipboard.writeText(s);cb.textContent='복사됨'}
+ catch(e){cp.value=s;cp.style.display='block';cp.focus();cp.select();cb.textContent=document.execCommand('copy')?'복사됨':'아래 글을 복사하세요'}};
+</script>
+```
