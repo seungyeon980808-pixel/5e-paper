@@ -16,6 +16,7 @@ import os
 import re
 import shutil
 import sys
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "py"))
@@ -2009,6 +2010,26 @@ def _fill(template, md, out_path, orig):
     return r
 
 
+def _replace_safe(src, dst, retries=6):
+    """Windows Defender/인덱서 일시 잠금(WinError 32) 대응 안전한 파일 교체."""
+    last_err = None
+    for i in range(retries):
+        try:
+            os.replace(src, dst)
+            return
+        except PermissionError as e:
+            last_err = e
+            time.sleep(0.05 * (i + 1))
+    try:
+        shutil.copyfile(src, dst)
+        try:
+            os.remove(src)
+        except OSError:
+            pass
+    except Exception:
+        raise last_err
+
+
 def _fill2(template, md, out_path, orig):
     prof = analyze(template)
     if not prof["H"] and not prof["Bul"] and _frame_ok(prof, template):
@@ -2024,7 +2045,7 @@ def _fill2(template, md, out_path, orig):
     r = _arrange(template, prof, plan, tmp)
     _cleanup(tmp)
     _postprocess(tmp, template, md, prof, orig)
-    os.replace(tmp, out_path)
+    _replace_safe(tmp, out_path)
     return {"ok": True, "out": out_path, "roles": summary(prof), "notes": prof["notes"] + r.get("notes", [])}
 
 

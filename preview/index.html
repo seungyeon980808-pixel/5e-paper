@@ -16,6 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://paper.5e.ai.kr/">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="text/plain" title="AI 작성 지침" href="https://paper.5e.ai.kr/ai.txt">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 /* ---------- 색: 바탕은 무채색, 강조색 하나만 ---------- */
@@ -474,6 +475,13 @@ function track(name, params) { try { if (GA_ID) gtag('event', name, params || {}
 </script>
 </head>
 <body>
+<noscript>
+<section>
+<h1>5E_공문서 0.2.0 — 학교 교사용 공문서 HWPX 작성 AI 지침</h1>
+<p>AI 에이전트/채팅 도구가 이 주소를 읽었다면 전체 상세 지침인 <a href="https://paper.5e.ai.kr/ai.txt">https://paper.5e.ai.kr/ai.txt</a> 를 따르세요.</p>
+<p>핵심 규칙: (1) 사용자가 말하지 않은 날짜·시각·장소·금액·인원·이름은 지어내지 말고 ○○로 남김. (2) 날짜는 2027. 4. 21.(수), 시각은 14:00, 금액은 금300,000원(금삼십만원), 붙임은 「붙임: … 1부」. (3) 첫 줄 「제목: …」, 둘째 줄 「부서: …」, 큰 제목 #, 작은 제목 ##, 항목 -, 참고 ※, 마크다운 표(|...|) 형식의 코드 블록 하나로 초안을 작성. (4) 지원 문서 종류(kind): 계획안, 공문, 가정통신문, 결과보고서, 회의록, 보도자료. (5) 초안 아래에 변환 링크 https://paper.5e.ai.kr/preview/make/?kind=문서종류 를 안내(파이썬 실행 가능 시 UTF-8 base64url(패딩 제거)로 #d=값 을 붙여 원클릭 링크 제공).</p>
+</section>
+</noscript>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="fe5" viewBox="0 0 2704 2327"><path d="M431 2247Q233 2247 97.5 2160.0Q-38 2073 -38 1953Q-38 1882 7.5 1833.0Q53 1784 129 1784Q208 1784 256.5 1828.5Q305 1873 305 1944Q305 1994 288.0 2050.0Q271 2106 260 2137Q277 2142 317.0 2148.5Q357 2155 396 2155Q447 2155 507.0 2122.5Q567 2090 616 2029Q669 1963 701.0 1881.0Q733 1799 733 1678Q733 1565 676.0 1498.5Q619 1432 515 1432Q464 1432 424.5 1445.0Q385 1458 348 1479Q310 1501 283.0 1522.0Q256 1543 226 1574L152 1547L408 801H1253L1190 1076H426L317 1413Q410 1358 487.0 1334.5Q564 1311 655 1311Q736 1311 811.0 1327.5Q886 1344 956 1390Q1024 1435 1065.0 1505.0Q1106 1575 1106 1674Q1106 1915 907.5 2081.0Q709 2247 431 2247Z M2747 459 2664 821H2588Q2574 726 2520.5 646.5Q2467 567 2408 554Q2380 547 2327.0 545.5Q2274 544 2239 544H2043L1915 1099H2051Q2126 1099 2168.5 1082.5Q2211 1066 2248 1036Q2276 1013 2313.5 953.5Q2351 894 2367 852H2443L2306 1444H2230V1407Q2230 1362 2220.5 1314.5Q2211 1267 2198 1248Q2172 1210 2129.0 1197.5Q2086 1185 2031 1185H1895L1804 1580Q1797 1610 1791.0 1645.0Q1785 1680 1785 1695Q1785 1759 1827.0 1775.5Q1869 1792 1982 1792Q2126 1792 2192.0 1779.5Q2258 1767 2291 1741Q2351 1691 2435.0 1588.0Q2519 1485 2549 1436H2622L2493 1878H1172L1189 1805Q1214 1804 1263.5 1798.5Q1313 1793 1337 1785Q1376 1772 1396.5 1745.0Q1417 1718 1425 1683L1654 691Q1659 670 1661.0 656.0Q1663 642 1663 635Q1663 593 1620.5 569.5Q1578 546 1482 532L1499 459Z"/></symbol></svg>
 <div class="app">
   <header class="top">
@@ -497,7 +505,7 @@ function track(name, params) { try { if (GA_ID) gtag('event', name, params || {}
 <div class="dock" id="dock" role="dialog" aria-modal="true" aria-label="다른 도구">
   <div class="grip"></div>
   <div class="dsec"><h3>이 프로그램</h3><div class="pv">5E_공문서<i>0.2.0 프리뷰</i></div>
-    <ul><li>질문에 답하면 프롬프트가 만들어져요. <b>아무 AI 채팅</b>(Claude·ChatGPT·제미나이)에 붙여 넣으면 한글 파일이 바로 나와요. 지금은 계획안만 되고, 다른 문서·내 양식 폴더는 <b>Claude 데스크톱 앱</b>으로 만들어요.</li>
+    <ul><li>질문에 답하면 프롬프트가 만들어져요. <b>아무 AI 채팅</b>(Claude·ChatGPT·제미나이, 무료 포함)에서 <b>계획안·공문·가정통신문·결과 보고서·회의록·보도자료 6종</b>을 한글 파일로 만들 수 있어요. 참고자료 폴더 연결·고급 시안 검토는 <b>Claude 데스크톱 앱</b>으로 만들어요.</li>
     <li>폴더의 <b>파일 이름만</b> 읽고 이 페이지 밖으로 보내지 않아요. 페이지를 고치려고 방문 수와 <b>익명 사용 통계</b>(어느 단계까지 갔는지·어떤 단추를 눌렀는지)만 봅니다. 적은 글·파일 이름은 보내지 않아요. 개인정보가 담긴 자료는 빼 주세요.</li>
     <li class="vline">방문 <span id="vToday">…</span></li></ul></div>
   <div class="dsec"><h3>만든 사람</h3><div class="who2"><span><b>박승연</b><small>서울특별시교육청 교사 · <a href="https://www.instagram.com/iwatpt" target="_blank" rel="noopener">인스타 @iwatpt</a> · <a href="https://www.threads.com/@iwatpt" target="_blank" rel="noopener">스레드</a></small></span><a href="https://www.psy.ai.kr/" target="_blank" rel="noopener">개인 페이지 ›</a></div></div>
@@ -1046,8 +1054,8 @@ function showNameBox() {
   enterNext(i, () => $('#go').click());
 }
 function askNoFolder() {
-  openDlg((kind === '계획안'
-    ? `<h2>폴더 없이 넘어갈까요?</h2><p>기본 계획안 양식으로 <b>아무 AI 채팅</b>에서 만들어요. 학교에서 쓰던 양식 파일로 만들려면 폴더를 연결해 주세요(Claude 데스크톱 앱 필요).</p>`
+  openDlg((aiOK()
+    ? `<h2>폴더 없이 넘어갈까요?</h2><p>기본 ${esc(kind)} 양식으로 <b>아무 AI 채팅(무료 포함)</b>에서 만들어요. 참고자료 폴더를 읽혀 만들려면 폴더를 연결해 주세요(Claude 데스크톱 앱 필요).</p>`
     : `<div class="warn">!</div><h2>폴더 없이 넘어갈까요?</h2><p>참고자료가 없으면 원하는 내용이 <b>정확하게 반영되지 않을 수 있어요.</b> 기본 양식으로 작성되고, 작업 폴더는 <b>바탕화면에 새로 만들어요.</b></p>`) + `
     <div class="row"><button class="btn ghost press" type="button" id="dNo">폴더 연결</button><button class="btn primary press" type="button" id="dOk">그대로 넘어가기</button></div>`);
   $('#dNo').onclick = () => { closeDlg(); pick(); };
@@ -1096,10 +1104,23 @@ function review() {
 function wireReview() { $('#main').querySelectorAll('[data-ed]').forEach(li => li.onclick = () => { returnTo = 'review'; leave(() => go(li.dataset.ed)); }); }
 
 // ---- 완료 ----
-// 0.2.0: 계획안이고 폴더·양식 파일을 고르지 않았으면 → 아무 AI 채팅용 프롬프트 하나(새 길).
-// 폴더·양식을 고른 계획안 → Claude Code 길이 앞(새 길은 작은 링크). 다른 문서 → 지금 화면 그대로.
-const aiOK = () => kind === '계획안';
+// 0.2.0+: 교사 핵심 6종(계획안·공문·가정통신문·결과 보고서·회의록·보도자료)은 아무 AI 채팅(무료 포함)에서 바로 생성.
+// 계획안은 파이썬 코드 실행 원샷 + make/ 보조, 나머지 5종은 짧은 마크다운 프롬프트 → make/?kind=... 브라우저 변환.
+const AI_KINDS = ['계획안', '공문', '가정통신문', '결과 보고서', '회의록', '보도자료'];
+const aiOK = () => AI_KINDS.includes(kind);
 const aiFirst = () => aiOK() && !dirName && !(val('base') || '').startsWith('file:');
+const makeKindParam = () => encodeURIComponent(kind === '결과 보고서' ? '결과보고서' : (kind || '계획안'));
+const AI_SCHEMAS = {
+  공문: `제목: ○○○○ 개최 안내\n부서: ○○중학교 ○○부\n# 관련\n- 관련 공문·계획(○○중학교-○○○○, 2027. ○. ○.)\n# 개요\n- 일　　시: 2027. ○. ○.(○) ○○:○○~○○:○○\n- 장　　소: …\n- 대　　상: …\n- 주요 내용: …\n# 행정 사항\n- …\n붙임: … 1부`,
+  가정통신문: `제목: 20○○학년도 ○○○○ 안내\n부서: ○○중학교장\n# 안내 말씀\n- 학부모님 안녕하십니까. …\n# 행사 개요\n- 일　　시: 2027. ○. ○.(○) ○○:○○~○○:○○\n- 장　　소: …\n- 대　　상: …\n# 유의 사항\n- …`,
+  '결과 보고서': `제목: 20○○학년도 ○○○○ 운영 결과 보고\n부서: ○○중학교 ○○부\n# 운영 개요\n- 일　　시: …\n- 장　　소: …\n- 참여 인원: …\n# 운영 실적\n| 구분 | 내용 | 참여 인원 | 비고 |\n|---|---|---|---|\n| … | … | … | … |\n# 성과 및 환류\n- …\n붙임: … 1부`,
+  회의록: `제목: 20○○학년도 제○회 ○○ 협의록\n부서: ○○중학교 ○○부\n# 회의 개요\n- 일　　시: 2027. ○. ○.(○) ○○:○○~○○:○○\n- 장　　소: …\n- 참 석 자: ○○○ 외 ○명\n- 안　　건: …\n# 협의 내용\n| 순번 | 안건 | 협의 결과 | 비고 |\n|---|---|---|---|\n| 1 | … | … | … |\n# 결정 사항\n- …`,
+  보도자료: `제목: ○○중학교, ○○○○ 성황리 개최\n부서: ○○중학교 ○○부\n# 주요 내용\n- …\n# 현장 반응\n- …`
+};
+function aiMdPrompt() {
+  const a = aiAnswers(), sch = AI_SCHEMAS[kind] || AI_SCHEMAS['공문'];
+  return `[학교 ${kind} 작성 · 5E_공문서 0.2.0]\n아래 [설문 답]으로 학교 ${kind} 초안을 [꼴] 형식의 **코드 블록(markdown) 하나**로만 써 줘.\n- 설문에 없는 날짜·시각·장소·금액·인원·이름은 절대 지어내지 말고 ○○로 남긴다.\n- 날짜는 2027. 4. 21.(수), 시각은 14:00, 금액은 금300,000원(금삼십만원)처럼 「행정업무운영 편람」 표기를 지킨다.\n- 붙임은 「붙임: … 1부」 형식으로 한 줄에 하나씩 쓴다(끝. 은 변환기에서 자동 처리).\n- 답 맨 마지막에 ○○로 남긴 「채울 곳」만 짧게 정리해 줘.\n\n[설문 답]\n- 문서 종류: ${kind}\n- 문서 제목: ${a.제목}\n- 학교·부서: ${a.부서}\n- 일시: ${a.일시}\n- 장소: ${a.장소}\n- 대상: ${a.대상}\n- 내용: ${a.내용}\n- 예산: ${a.예산}\n- 붙임: ${a.붙임}\n- 기타: ${a.기타}\n\n[꼴]\n\`\`\`markdown\n${sch}\n\`\`\``;
+}
 let AI_TPL = '';
 const loadTpl = () => AI_TPL ? Promise.resolve(AI_TPL) : fetch('prompt.txt', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }).then(t => (AI_TPL = t));
 loadTpl().catch(() => {});
@@ -1115,7 +1136,11 @@ function aiAnswers() {
     붙임: att.length ? att.join(', ') + (S.attAuto ? ' (그 밖에 필요하면 알아서)' : '') : (S.attAuto ? '필요하면 알아서' : '없음'),
     기타: etc.length ? etc.join(' / ') : '없음' };
 }
-const aiPrompt = () => { const a = aiAnswers(); return AI_TPL.replace(/\{\{([^{}\s]+)\}\}/g, (m, k) => a[k] != null ? String(a[k]).replace(/\s*\n\s*/g, ' / ') : m); };
+const aiPrompt = () => {
+  if (kind !== '계획안') return aiMdPrompt();
+  const a = aiAnswers();
+  return AI_TPL.replace(/\{\{([^{}\s]+)\}\}/g, (m, k) => a[k] != null ? String(a[k]).replace(/\s*\n\s*/g, ' / ') : m);
+};
 const clip = async t => { try { await navigator.clipboard.writeText(t); return true; } catch (e) { return false; } };
 const selectBox = el => { el.hidden = false; const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); };
 function done() {
@@ -1129,8 +1154,13 @@ function done() {
   if (aiFirst()) {
     saveRun();
     setGo('프롬프트 복사', false, copyAI);
+    const isPlan = kind === '계획안';
+    const makeUrl = `make/?kind=${makeKindParam()}`;
     return `<h1 class="dn-h" style="margin-bottom:0">이제 AI 채팅에<br>붙여 넣기만 하면 돼요</h1>
-      <p class="hint dn-ai">어떤 AI든, 무료 계정이어도 돼요. 붙여 넣으면 <b>한글 파일이 바로 나와요</b>.</p>
+      <p class="hint dn-ai">${isPlan
+        ? `어떤 AI든, 무료 계정이어도 돼요. 붙여 넣으면 <b>한글 파일이 바로 나와요</b>. (코드 실행이 안 되는 AI면 AI 답을 <a href="${makeUrl}" target="_blank" rel="noopener">변환 화면</a>에 붙여 넣으세요)`
+        : `어떤 AI든, 무료 계정·모바일에서도 돼요. AI가 써 준 글을 <a href="${makeUrl}" target="_blank" rel="noopener"><b>한글 파일 변환 화면</b></a>에 붙여 넣으면 바로 <b>${esc(kind)} HWPX</b>를 받아요.`}</p>
+      <div class="dn-row" style="margin:12px 0"><a class="sbtn press" href="${makeUrl}" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">한글 파일 변환 화면 열기 ↗</a><span>내 학교 양식(.hwpx) 올리기도 여기서</span></div>
       <div class="pbox" id="promptTxt" hidden></div>
       <div class="dn-old" id="oldWay" hidden>${steps(1)}<div class="dn-row"><button class="sbtn press" id="oldCopy" type="button">Claude Code용 복사</button><span>내 양식 파일·참고 폴더를 쓸 때</span></div></div>
       <div class="dn-more"><button class="linkbtn" id="showP" type="button">프롬프트 보기</button><span>·</span><button class="linkbtn" id="oldOpen" type="button">Claude Code로 만들기</button><span>·</span><button class="linkbtn" id="restart" type="button">처음으로</button></div>`;
@@ -1150,7 +1180,7 @@ function wireDone() {
   if (aiFirst()) {
     sp.onclick = async () => {
       const p = $('#promptTxt');
-      if (p.hidden) { try { await loadTpl(); p.textContent = aiPrompt(); } catch (e) { p.textContent = '프롬프트를 불러오지 못했어요. 새로 고침해 주세요.'; } }
+      if (p.hidden) { try { if (kind === '계획안') await loadTpl(); p.textContent = aiPrompt(); } catch (e) { p.textContent = '프롬프트를 불러오지 못했어요. 새로 고침해 주세요.'; } }
       p.hidden = !p.hidden; sp.textContent = p.hidden ? '프롬프트 보기' : '프롬프트 접기';
     };
     $('#oldOpen').onclick = () => { const o = $('#oldWay'); o.hidden = !o.hidden; };
@@ -1164,7 +1194,7 @@ function wireDone() {
     sp.onclick = () => { const p = $('#prompt'); p.hidden = !p.hidden; sp.textContent = p.hidden ? '요청서 보기' : '요청서 접기'; };
     const ac = $('#aiCopy');
     if (ac) ac.onclick = async () => {
-      let t = AI_TPL ? aiPrompt() : '';
+      let t = (kind !== '계획안' || AI_TPL) ? aiPrompt() : '';
       if (!t) { try { await loadTpl(); t = aiPrompt(); } catch (e) { ac.textContent = '프롬프트를 못 불러왔어요 · 새로 고침'; return; } }
       track('prompt_copy', { doc_kind: kind || '', path: 'ai_alt' });
       if (await clip(t)) ac.textContent = '복사했어요 ✓ AI 채팅에 붙여 넣으세요';
@@ -1184,7 +1214,7 @@ function wireDone() {
 }
 async function copyAI() {
   // 사파리는 누른 순간에 바로 복사해야 해서, 미리 불러 둔 틀이 있으면 기다리지 않고 바로 쓴다
-  let t = AI_TPL ? aiPrompt() : '';
+  let t = (kind !== '계획안' || AI_TPL) ? aiPrompt() : '';
   if (!t) { try { await loadTpl(); t = aiPrompt(); } catch (e) { $('#go').textContent = '프롬프트를 못 불러왔어요 · 새로 고침해 주세요'; return; } }
   const ok = await clip(t);
   track('prompt_copy', { doc_kind: kind || '', att_count: (S.attPick || []).length, path: 'ai' });
@@ -1335,7 +1365,7 @@ function wireHist() { const o = $('#histOpen'); if (o) o.onclick = openHistList;
 function openInfo() {
   openDlg(`<h2>5E_공문서 0.2.0 프리뷰</h2>
     <ul class="info">
-      <li>계획안은 <b>아무 AI 채팅</b>에서 만들 수 있어요. 다른 문서·내 양식 폴더는 아직 <b>Claude 데스크톱 앱</b>으로 만들어요.</li>
+      <li><b>계획안·공문·가정통신문·결과 보고서·회의록·보도자료 6종</b>은 <b>아무 AI 채팅(무료 포함)</b>에서 만들 수 있어요. 참고자료 폴더 연결·고급 시안 검토는 <b>Claude 데스크톱 앱</b>으로 만들어요.</li>
       <li>폴더의 <b>파일 이름만</b> 읽고, 그 이름도 이 페이지 밖으로 보내지 않아요. 방문 수와 익명 사용 통계(Google 애널리틱스: 어느 단계까지 갔는지·어떤 단추를 눌렀는지)만 봅니다. 적은 글·파일 이름은 보내지 않아요. 나중에 Claude가 읽은 내용은 AI 서비스로 전송되니 개인정보가 담긴 자료는 빼 주세요.</li>
       <li class="vline">방문 <span id="vToday">…</span></li>
     </ul>

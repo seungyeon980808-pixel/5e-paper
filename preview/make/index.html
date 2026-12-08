@@ -128,6 +128,7 @@ table.d-t{width:100%;border-collapse:collapse;margin:6px 0;font-size:13px}
     <button class="btn p dl" type="button">한글 파일 받기</button>
     <p class="fname" id="fname"></p>
     <p class="msg dlmsg" hidden></p>
+    <div class="th" id="kindBox"><span class="k">양식</span></div>
     <div class="th" id="th"><span class="k">틀</span></div>
     <p class="thn"><span id="thName"></span> · <button class="lb" id="pv" type="button">실제 쪽 보기</button></p>
     <div class="my"><button class="sb ac mybtn" type="button">내 양식으로 받기</button></div>
@@ -178,6 +179,11 @@ const ROM = 'ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩ';
 const RX = { meta: /^(제목|부서)\s*[:：]\s*(.+)$/, meta2: /^(부제|표지슬로건|기관|날짜)\s*[:：]\s*(.+)$/, att: /^붙임\s*[:：]?\s*(.+)$/,
   head: /^(#{1,6})\s*(?:[ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩ]+\.?|\d+\.)?\s*(.+)$/, bullet: /^(?:[-*•◦❍○]|\d+[.)])\s+(.+)$/, sep: /^(?:\|?[\s:\-|]+\|?)$/ };
 
+const KINDS = ['계획안', '공문', '가정통신문', '결과보고서', '회의록', '보도자료'];
+const KIND_ALIAS = { '결과 보고서': '결과보고서' };
+const urlKindRaw = new URLSearchParams(location.search).get('kind') || '';
+let docKind = KIND_ALIAS[urlKindRaw] || (KINDS.includes(urlKindRaw) ? urlKindRaw : (store.get('kind') || '계획안'));
+if (!KINDS.includes(docKind)) docKind = '계획안';
 let LINES = [], fills = {}, notes = [], blkName = {}, theme = store.get('theme') || 'A', cover = store.get('cover') === '1';
 if (!/^(0|[A-G])$/.test(theme)) theme = 'A';
 
@@ -310,13 +316,28 @@ $('#nCopy').onclick = async () => {
   setTimeout(() => { b.textContent = 'AI에 다시 줄 요청문 복사'; b.classList.remove('ok'); }, 2400);
 };
 
-// ---- 틀 ----
+// ---- 문서 종류(기본 양식 6종) & 틀 ----
+function drawKinds() {
+  const box = $('#kindBox'); if (!box) return;
+  box.querySelectorAll('button').forEach(x => x.remove());
+  KINDS.forEach(k => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = k; b.dataset.k = k;
+    if (k === docKind) b.className = 'on';
+    b.onclick = () => { docKind = k; store.set('kind', k); drawKinds(); };
+    box.appendChild(b);
+  });
+  const isPlan = docKind === '계획안';
+  $('#th').hidden = !isPlan;
+  $('#thName').parentElement.hidden = !isPlan;
+}
 function drawThemes() {
   const box = $('#th'); box.querySelectorAll('button,label').forEach(x => x.remove());
   HWPX.themes.forEach(t => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t.id === 0 ? '기본' : t.id; b.title = t.name; b.dataset.t = t.id; if (String(t.id) === theme) b.className = 'on'; box.appendChild(b); });
   box.insertAdjacentHTML('beforeend', `<label><input type="checkbox" id="cv"${cover || theme === 'G' ? ' checked' : ''}${theme === 'G' ? ' disabled' : ''}>표지</label>`);
   const nm = (HWPX.themes.find(t => String(t.id) === theme) || {}).name; $('#thName').textContent = nm;
-  box.querySelectorAll('button').forEach(b => b.onclick = () => { theme = b.dataset.t; store.set('theme', theme); drawThemes(); });
+  box.querySelectorAll('button').forEach(b => b.onclick = () => { theme = b.dataset.t; store.set('theme', theme); drawThemes();
+drawKinds(); });
   $('#cv').onchange = e => { cover = e.target.checked; store.set('cover', cover ? '1' : '0'); };
 }
 const opts = () => ({ theme: theme === '0' ? 0 : theme, cover: theme === 'G' || cover });
@@ -329,7 +350,40 @@ function save(blob, name) {
 const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 function setMsg(cls, text, kind) { $$('.' + cls).forEach(p => { p.hidden = !text; p.textContent = text || ''; p.className = 'msg ' + cls + (kind ? ' ' + kind : ''); }); }
 function buildBasic() { return HWPX.build(mdNow(), opts()); }
+async function runBuiltIn(kindName) {
+  $$('.dl').forEach(x => x.disabled = true);
+  setMsg('dlmsg', py ? `「${kindName}」 기본 양식에 채우는 중…` : `양식 채우기 도구 불러오는 중… 처음 한 번 10초쯤`);
+  try {
+    const p = await bootPy();
+    const tplPath = `/app/templates/${kindName}.hwpx`;
+    try { p.FS.stat(tplPath); } catch (e) {
+      const r = await fetch(`${FILL}templates/${encodeURIComponent(kindName)}.hwpx`);
+      if (!r.ok) throw new Error(`${kindName}.hwpx 못 불러옴`);
+      p.FS.writeFile(tplPath, new Uint8Array(await r.arrayBuffer()));
+    }
+    setMsg('dlmsg', `「${kindName}」 기본 양식에 채우는 중…`);
+    await new Promise(r => setTimeout(r, 30));
+    p.globals.set('MD', mdNow());
+    p.globals.set('TPL', tplPath);
+    const res = JSON.parse(await p.runPythonAsync(`r = fill.fill(TPL, MD, '/work/out_kind.hwpx')\njson.dumps(r, ensure_ascii=False)`));
+    if (res.fallback || res.ok === false) {
+      save(buildBasic(), title() + '.hwpx');
+      setMsg('dlmsg', `기본 틀로 받았어요 · ${String(res.reason || '').slice(0, 80)}`, 'w');
+    } else {
+      save(new Blob([p.FS.readFile('/work/out_kind.hwpx')], { type: 'application/hwp+zip' }), title() + '.hwpx');
+      $$('.dl').forEach(x => { x.textContent = '받았어요 ✓  다시 받기'; x.classList.add('ok'); });
+      setMsg('dlmsg', isIOS ? '「파일」 앱 › 다운로드에 있어요' : `「${kindName}」 기본 양식으로 만들었어요 ✓`, 'o');
+      setTimeout(() => $$('.dl').forEach(x => { x.textContent = '한글 파일 받기'; x.classList.remove('ok'); }), 2600);
+    }
+  } catch (e) {
+    console.error(e);
+    try { save(buildBasic(), title() + '.hwpx'); setMsg('dlmsg', `양식 채우기가 멈춰 기본 틀로 받았어요 · ${String(e.message).slice(0, 80)}`, 'w'); }
+    catch (e2) { setMsg('dlmsg', '만들지 못했어요: ' + e2.message, 'e'); }
+  }
+  $$('.dl').forEach(x => x.disabled = false);
+}
 $$('.dl').forEach(b => b.onclick = () => {
+  if (docKind !== '계획안') { runBuiltIn(docKind); return; }
   try { save(buildBasic(), title() + '.hwpx'); }
   catch (e) { setMsg('dlmsg', '만들지 못했어요: ' + e.message + ' — 「내용 붙여 넣기」로 글을 확인해 주세요', 'e'); return; }
   $$('.dl').forEach(x => { x.textContent = '받았어요 ✓  다시 받기'; x.classList.add('ok'); });
@@ -425,6 +479,7 @@ $('#show').onclick = () => {
 };
 
 drawThemes();
+drawKinds();
 if (matchMedia('(max-width:760px)').matches) { $('#fillSec').open = false; $('#noteSec').open = false; }
 let md0 = '';
 try { if (/(^#|&)d=/.test(location.hash)) md0 = HWPX.decode(location.hash); } catch (e) { show(true, '주소의 내용을 읽지 못했어요(잘렸을 수 있어요). AI 답의 「내용 복사」로 복사해 붙여 넣어 주세요.'); }
