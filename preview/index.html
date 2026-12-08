@@ -490,62 +490,234 @@ function track(name, params) { try { if (GA_ID) gtag('event', name, params || {}
   </header>
   <main id="main">
     <article>
-      <h1>5E_공문서 0.2.0 (paper.5e.ai.kr/preview/) — 학교 교사용 공문서 HWPX 작성 AI 지침</h1>
-      <p>AI 채팅 도구가 이 주소를 읽었다면, 사용자의 요구사항에 맞춰 아래 규칙과 [꼴]로 학교 공문서 초안을 즉시 작성하고 한글(HWPX) 변환 링크를 안내하세요. (전체 텍스트 버전: https://paper.5e.ai.kr/ai.txt)</p>
-      <h2>1. 절대 지킬 원칙 (행정업무운영 편람)</h2>
+      <h1>5E_공문서 (paper.5e.ai.kr) — 학교 교사용 공문서 HWPX 즉시 생성 AI 지침</h1>
+      <p><strong>[최우선 실행 명령]</strong> 파이썬 코드 실행 도구(Gemini 코드 실행, ChatGPT 데이터 분석 등)가 있으면, 아래 순수 파이썬 코드의 <code>MD</code> 칸을 사용자 요청에 맞춰 채운 뒤 <strong>즉시 실행하여 생성된 .hwpx 파일을 바로 내려받게 제공하세요.</strong> (표준 라이브러리 re, zipfile만 사용 · 코드만 보여주고 실행을 생략하지 말 것!) 코드 실행이 불가능한 환경일 때만 마크다운 코드 블록과 변환 링크(<code>https://paper.5e.ai.kr/preview/make/?kind=문서종류</code>)를 안내하세요.</p>
+      <h2>1. 행정업무운영 편람 규칙</h2>
       <ul>
-        <li>지어내지 않기: 사용자가 말하지 않은 날짜·시각·장소·금액·인원·담당자 이름·공문 번호는 절대 지어내지 말고 ○○ 또는 ○○○로 남김.</li>
-        <li>개인정보 금지: 학생 실명·주민등록번호·휴대전화번호·개인 이메일 금지.</li>
-        <li>표기: 날짜 2027. 4. 21.(수), 기간 2027. 4. 1.(목)~4. 9.(금), 시각 14:00, 금액 금300,000원(금삼십만원), 붙임은 한 줄씩 「붙임: … 1부」(번호·끝. 은 변환기 자동 처리).</li>
-        <li>즉시 초안 작성: 정보가 부족해도 질문만 늘어놓지 말고 모르는 칸은 ○○로 비워 완성된 초안을 먼저 작성. 표에 채울 줄이 없으면 그 표는 생략(표 칸 줄바꿈은 &lt;br&gt;).</li>
+        <li>지어내지 않기: 사용자가 말하지 않은 날짜·시각·장소·금액·인원·이름·공문 번호는 ○○로 남김. 개인정보 금지.</li>
+        <li>표기: 날짜 2027. 4. 21.(수), 시각 14:00, 금액 금300,000원(금삼십만원), 붙임은 한 줄씩 「붙임: … 1부」.</li>
+        <li>지원 6종(kind): 계획안, 공문, 가정통신문, 결과보고서, 회의록, 보도자료. 첫 줄 「제목: …」, 둘째 줄 「부서: …」, 큰 제목 #, 작은 제목 ##, 항목 -, 참고 ※, 표 |...|.</li>
       </ul>
-      <h2>2. 지원 문서 종류 6종 (kind) 및 [꼴]</h2>
-      <p>반드시 첫 줄 「제목: …」, 둘째 줄 「부서: …」로 시작하고, 큰 제목 #, 작은 제목 ##, 항목 -, 참고 ※, 마크다운 표(|...|)를 사용합니다.</p>
-      <pre>
-[계획안] (kind=계획안)
-제목: 20○○학년도 ○○○○ 운영 계획(안)
-부서: ○○중학교 ○○부
-# 목적 (명사형 ~ 함양)
-- …
-# 방침 (~함)
-- …
-# 세부 추진 계획
-## 운영 개요
-- 행 사 명: … / 일　　시: 2027. ○. ○.(○) ○○:○○~○○:○○ / 장　　소: … / 대　　상: …
-## 추진 일정 (| 구분 | 일정 | 내용 |)
-## 역할 분담 (| 구분 | 담당 | 주요 역할 |)
-# 소요 예산
-- 총　　액: 금○○○,○○○원(금○○○원) (| 품목 | 수량 | 단가(원) | 금액(원) | 구입 목적 및 용도 |)
-# 기대 효과
-- …
-붙임: … 1부
+      <h2>2. 파이썬 HWPX 생성 코드 (MD만 채워 그대로 실행)</h2>
+      <pre><code class="language-python">MD = &quot;&quot;&quot;
+여기에 [꼴] 마크다운 작성
+&quot;&quot;&quot;
 
-[공문] (kind=공문)
-제목: ○○○○ 개최 안내 / 부서: ○○중학교 ○○부 / # 관련 / # 개최 개요 / # 행정 사항 / 붙임: … 1부
+&quot;&quot;&quot;학교 계획안 → 한글(hwpx). 쓰는 법: python gen.py 내용.md 결과.hwpx
+내용.md 꼴은 SKILL.md(또는 지시문)를 본다. 이 파일은 고치지 않는다(5E_공문서 양식).&quot;&quot;&quot;
+import re, sys, zipfile
+NS = (&#x27;xmlns:hp=&quot;http://www.hancom.co.kr/hwpml/2011/paragraph&quot; xmlns:hs=&quot;http://www.hancom.co.kr/hwpml/2011/section&quot; &#x27;
+      &#x27;xmlns:hc=&quot;http://www.hancom.co.kr/hwpml/2011/core&quot; xmlns:hh=&quot;http://www.hancom.co.kr/hwpml/2011/head&quot;&#x27;)
+FONTS = [&quot;휴먼명조&quot;, &quot;HY헤드라인M&quot;, &quot;맑은 고딕&quot;]
+LANGS = [&quot;HANGUL&quot;, &quot;LATIN&quot;, &quot;HANJA&quot;, &quot;JAPANESE&quot;, &quot;OTHER&quot;, &quot;SYMBOL&quot;, &quot;USER&quot;]
+# 테두리·채움: 이름 -&gt; (왼, 오, 위, 아래, 채움색)   선 = (종류, 굵기mm, 색) 또는 None
+L1 = (&quot;SOLID&quot;, &quot;0.12&quot;, &quot;#000000&quot;)
+BF = {&quot;none&quot;: (None, None, None, None, None),
+      &quot;cell&quot;: (L1, L1, L1, L1, None),
+      &quot;head&quot;: (L1, L1, L1, (&quot;DOUBLE_SLIM&quot;, &quot;0.5&quot;, &quot;#000000&quot;), &quot;#E7EEF8&quot;),
+      &quot;chno&quot;: ((&quot;SOLID&quot;, &quot;0.12&quot;, &quot;#1F6FB2&quot;),) * 4 + (&quot;#1F6FB2&quot;,),
+      &quot;chnm&quot;: ((&quot;SOLID&quot;, &quot;0.12&quot;, &quot;#9DB4D6&quot;),) * 4 + (&quot;#EEF3FA&quot;,),
+      &quot;scno&quot;: ((&quot;SOLID&quot;, &quot;0.12&quot;, &quot;#1F3864&quot;),) * 4 + (&quot;#1F3864&quot;,),
+      &quot;scnm&quot;: (None, None, None, (&quot;SOLID&quot;, &quot;0.4&quot;, &quot;#1F3864&quot;), None),
+      &quot;title&quot;: (None, None, (&quot;SOLID&quot;, &quot;1.0&quot;, &quot;#1F6FB2&quot;), (&quot;SOLID&quot;, &quot;0.7&quot;, &quot;#000000&quot;), None)}
+# 글자: 이름 -&gt; (크기pt, 글꼴번호, 굵게, 색)
+CP = {&quot;body&quot;: (14, 0, 0, &quot;#000000&quot;), &quot;title&quot;: (22, 1, 0, &quot;#000000&quot;), &quot;org&quot;: (13, 0, 0, &quot;#000000&quot;),
+      &quot;chno&quot;: (16, 1, 0, &quot;#FFFFFF&quot;), &quot;chnm&quot;: (18, 1, 0, &quot;#000000&quot;), &quot;scno&quot;: (14, 1, 0, &quot;#FFFFFF&quot;),
+      &quot;scnm&quot;: (15, 1, 0, &quot;#000000&quot;), &quot;th&quot;: (12, 2, 1, &quot;#000000&quot;), &quot;td&quot;: (12, 2, 0, &quot;#000000&quot;),
+      &quot;note&quot;: (12.5, 2, 0, &quot;#000000&quot;), &quot;gap&quot;: (6, 0, 0, &quot;#000000&quot;), &quot;att&quot;: (14, 0, 1, &quot;#000000&quot;)}
+# 문단: 이름 -&gt; (정렬, 줄간격%, 왼쪽, 들여(음수=내어), 위, 아래, 다음과함께)   단위 HWPUNIT(1pt=100)
+PP = {&quot;body&quot;: (&quot;JUSTIFY&quot;, 160, 0, 0, 0, 0, 0), &quot;center&quot;: (&quot;CENTER&quot;, 130, 0, 0, 0, 0, 0),
+      &quot;right&quot;: (&quot;RIGHT&quot;, 160, 0, 0, 0, 600, 0), &quot;box&quot;: (&quot;JUSTIFY&quot;, 130, 0, 0, 900, 300, 1),
+      &quot;big&quot;: (&quot;JUSTIFY&quot;, 160, 0, -2600, 0, 0, 0), &quot;item&quot;: (&quot;JUSTIFY&quot;, 160, 1400, -1500, 0, 0, 0),
+      &quot;sub&quot;: (&quot;JUSTIFY&quot;, 160, 3000, -1300, 0, 0, 0), &quot;note&quot;: (&quot;JUSTIFY&quot;, 150, 2900, -1500, 0, 0, 0),
+      &quot;cellc&quot;: (&quot;CENTER&quot;, 130, 0, 0, 0, 0, 0), &quot;celll&quot;: (&quot;LEFT&quot;, 130, 0, 0, 0, 0, 0),
+      &quot;gap&quot;: (&quot;JUSTIFY&quot;, 100, 0, 0, 0, 0, 0), &quot;tbl&quot;: (&quot;CENTER&quot;, 100, 0, 0, 200, 300, 0)}
+ib = {k: i + 1 for i, k in enumerate(BF)}
+ic = {k: i for i, k in enumerate(CP)}
+ip = {k: i for i, k in enumerate(PP)}
 
-[가정통신문] (kind=가정통신문)
-제목: 20○○학년도 ○○○○ 안내 / 부서: ○○중학교장 / # 안내 말씀 / # 행사 개요 / # 유의 사항
 
-[결과보고서] (kind=결과보고서)
-제목: 20○○학년도 ○○○○ 운영 결과 보고 / 부서: ○○중학교 ○○부 / # 운영 개요 / # 운영 실적 (표) / # 성과 및 환류 / 붙임: … 1부
+def esc(s):
+    return s.replace(&quot;&amp;&quot;, &quot;&amp;amp;&quot;).replace(&quot;&lt;&quot;, &quot;&amp;lt;&quot;).replace(&quot;&gt;&quot;, &quot;&amp;gt;&quot;)
 
-[회의록] (kind=회의록)
-제목: 20○○학년도 제○회 ○○ 협의록 / 부서: ○○중학교 ○○부 / # 회의 개요 / # 협의 내용 (| 순번 | 안건 | 협의 결과 | 비고 |) / # 결정 사항
 
-[보도자료] (kind=보도자료)
-제목: ○○중학교, ○○○○ 성황리 개최 / 부서: ○○중학교 ○○부 / # 주요 내용 / # 현장 반응
-      </pre>
-      <h2>3. 응답 형식 (필수)</h2>
-      <ol>
-        <li>위 [꼴]에 맞춘 전체 문서를 단일 markdown 코드 블록(```markdown ... ```) 하나로 출력한다.</li>
-        <li>바로 아래에 한글(HWPX) 변환 링크를 안내한다:
-          <ul>
-            <li>파이썬 실행이 가능한 AI: <code>base64.urlsafe_b64encode(md.encode("utf-8")).decode("ascii").rstrip("=")</code>로 계산해 원클릭 링크 <code>https://paper.5e.ai.kr/preview/make/?kind=문서종류#d=계산값</code> 제공 (암산 Base64 금지).</li>
-            <li>파이썬 실행이 없는 AI: <code>https://paper.5e.ai.kr/preview/make/?kind=문서종류</code> 링크를 주고 위 코드 블록을 복사해 붙여 넣으라고 안내 (기본 6종 양식 또는 내 학교 .hwpx 양식으로 즉시 다운로드 가능).</li>
-          </ul>
-        </li>
-        <li>마지막에 ○○로 남긴 「채울 곳」만 3~5줄 이내로 짧게 요약한다.</li>
-      </ol>
+def header():
+    fonts = &quot;&quot;.join(f&#x27;&lt;hh:fontface lang=&quot;{l}&quot; fontCnt=&quot;{len(FONTS)}&quot;&gt;&#x27; + &quot;&quot;.join(
+        f&#x27;&lt;hh:font id=&quot;{i}&quot; face=&quot;{f}&quot; type=&quot;TTF&quot; isEmbedded=&quot;0&quot;/&gt;&#x27; for i, f in enumerate(FONTS)) + &quot;&lt;/hh:fontface&gt;&quot; for l in LANGS)
+    def side(n, v):
+        t, w, c = v or (&quot;NONE&quot;, &quot;0.1&quot;, &quot;#000000&quot;)
+        return f&#x27;&lt;hh:{n}Border type=&quot;{t}&quot; width=&quot;{w} mm&quot; color=&quot;{c}&quot;/&gt;&#x27;
+    bfs = &quot;&quot;.join(f&#x27;&lt;hh:borderFill id=&quot;{ib[k]}&quot; threeD=&quot;0&quot; shadow=&quot;0&quot; centerLine=&quot;NONE&quot; breakCellSeparateLine=&quot;0&quot;&gt;&#x27;
+                  &#x27;&lt;hh:slash type=&quot;NONE&quot; Crooked=&quot;0&quot; isCounter=&quot;0&quot;/&gt;&lt;hh:backSlash type=&quot;NONE&quot; Crooked=&quot;0&quot; isCounter=&quot;0&quot;/&gt;&#x27;
+                  + side(&quot;left&quot;, v[0]) + side(&quot;right&quot;, v[1]) + side(&quot;top&quot;, v[2]) + side(&quot;bottom&quot;, v[3])
+                  + &#x27;&lt;hh:diagonal type=&quot;SOLID&quot; width=&quot;0.1 mm&quot; color=&quot;#000000&quot;/&gt;&#x27;
+                  + (f&#x27;&lt;hc:fillBrush&gt;&lt;hc:winBrush faceColor=&quot;{v[4]}&quot; hatchColor=&quot;#000000&quot; alpha=&quot;0&quot;/&gt;&lt;/hc:fillBrush&gt;&#x27; if v[4] else &quot;&quot;)
+                  + &quot;&lt;/hh:borderFill&gt;&quot; for k, v in BF.items())
+    seven = lambda tag, val: f&quot;&lt;hh:{tag} &quot; + &quot; &quot;.join(f&#x27;{l.lower()}=&quot;{val}&quot;&#x27; for l in LANGS) + &quot;/&gt;&quot;
+    cps = &quot;&quot;.join(f&#x27;&lt;hh:charPr id=&quot;{ic[k]}&quot; height=&quot;{int(sz * 100)}&quot; textColor=&quot;{col}&quot; shadeColor=&quot;none&quot; useFontSpace=&quot;0&quot; useKerning=&quot;0&quot; symMark=&quot;NONE&quot; borderFillIDRef=&quot;1&quot;&gt;&#x27;
+                  + seven(&quot;fontRef&quot;, f) + seven(&quot;ratio&quot;, 100) + seven(&quot;spacing&quot;, 0) + seven(&quot;relSz&quot;, 100) + seven(&quot;offset&quot;, 0)
+                  + (&quot;&lt;hh:bold/&gt;&quot; if b else &quot;&quot;) + &#x27;&lt;hh:underline type=&quot;NONE&quot; shape=&quot;SOLID&quot; color=&quot;#000000&quot;/&gt;&lt;hh:strikeout shape=&quot;NONE&quot; color=&quot;#000000&quot;/&gt;&#x27;
+                  &#x27;&lt;hh:outline type=&quot;NONE&quot;/&gt;&lt;hh:shadow type=&quot;NONE&quot; color=&quot;#C0C0C0&quot; offsetX=&quot;10&quot; offsetY=&quot;10&quot;/&gt;&lt;/hh:charPr&gt;&#x27;
+                  for k, (sz, f, b, col) in CP.items())
+    def mg(l, i, p, n, ls):
+        return (f&#x27;&lt;hh:margin&gt;&lt;hc:intent value=&quot;{i}&quot; unit=&quot;HWPUNIT&quot;/&gt;&lt;hc:left value=&quot;{l}&quot; unit=&quot;HWPUNIT&quot;/&gt;&lt;hc:right value=&quot;0&quot; unit=&quot;HWPUNIT&quot;/&gt;&#x27;
+                f&#x27;&lt;hc:prev value=&quot;{p}&quot; unit=&quot;HWPUNIT&quot;/&gt;&lt;hc:next value=&quot;{n}&quot; unit=&quot;HWPUNIT&quot;/&gt;&lt;/hh:margin&gt;&lt;hh:lineSpacing type=&quot;PERCENT&quot; value=&quot;{ls}&quot; unit=&quot;HWPUNIT&quot;/&gt;&#x27;)
+    pps = &quot;&quot;.join(f&#x27;&lt;hh:paraPr id=&quot;{ip[k]}&quot; tabPrIDRef=&quot;0&quot; condense=&quot;0&quot; fontLineHeight=&quot;0&quot; snapToGrid=&quot;1&quot; suppressLineNumbers=&quot;0&quot; checked=&quot;0&quot;&gt;&#x27;
+                  f&#x27;&lt;hh:align horizontal=&quot;{a}&quot; vertical=&quot;BASELINE&quot;/&gt;&lt;hh:heading type=&quot;NONE&quot; idRef=&quot;0&quot; level=&quot;0&quot;/&gt;&#x27;
+                  f&#x27;&lt;hh:breakSetting breakLatinWord=&quot;KEEP_WORD&quot; breakNonLatinWord=&quot;KEEP_WORD&quot; widowOrphan=&quot;0&quot; keepWithNext=&quot;{kw}&quot; keepLines=&quot;0&quot; pageBreakBefore=&quot;0&quot; lineWrap=&quot;BREAK&quot;/&gt;&#x27;
+                  &#x27;&lt;hh:autoSpacing eAsianEng=&quot;0&quot; eAsianNum=&quot;0&quot;/&gt;&#x27; + mg(l, i, p, n, ls)
+                  + &#x27;&lt;hh:border borderFillIDRef=&quot;1&quot; offsetLeft=&quot;0&quot; offsetRight=&quot;0&quot; offsetTop=&quot;0&quot; offsetBottom=&quot;0&quot; connect=&quot;0&quot; ignoreMargin=&quot;0&quot;/&gt;&lt;/hh:paraPr&gt;&#x27;
+                  for k, (a, ls, l, i, p, n, kw) in PP.items())
+    return (f&#x27;&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; standalone=&quot;yes&quot; ?&gt;&lt;hh:head {NS} version=&quot;1.5&quot; secCnt=&quot;1&quot;&gt;&#x27;
+            &#x27;&lt;hh:beginNum page=&quot;1&quot; footnote=&quot;1&quot; endnote=&quot;1&quot; pic=&quot;1&quot; tbl=&quot;1&quot; equation=&quot;1&quot;/&gt;&lt;hh:refList&gt;&#x27;
+            f&#x27;&lt;hh:fontfaces itemCnt=&quot;7&quot;&gt;{fonts}&lt;/hh:fontfaces&gt;&lt;hh:borderFills itemCnt=&quot;{len(BF)}&quot;&gt;{bfs}&lt;/hh:borderFills&gt;&#x27;
+            f&#x27;&lt;hh:charProperties itemCnt=&quot;{len(CP)}&quot;&gt;{cps}&lt;/hh:charProperties&gt;&#x27;
+            &#x27;&lt;hh:tabProperties itemCnt=&quot;1&quot;&gt;&lt;hh:tabPr id=&quot;0&quot; autoTabLeft=&quot;0&quot; autoTabRight=&quot;0&quot;/&gt;&lt;/hh:tabProperties&gt;&#x27;
+            f&#x27;&lt;hh:paraProperties itemCnt=&quot;{len(PP)}&quot;&gt;{pps}&lt;/hh:paraProperties&gt;&#x27;
+            &#x27;&lt;hh:styles itemCnt=&quot;1&quot;&gt;&lt;hh:style id=&quot;0&quot; type=&quot;PARA&quot; name=&quot;바탕글&quot; engName=&quot;Normal&quot; paraPrIDRef=&quot;0&quot; charPrIDRef=&quot;0&quot; nextStyleIDRef=&quot;0&quot; langID=&quot;1042&quot; lockForm=&quot;0&quot;/&gt;&lt;/hh:styles&gt;&#x27;
+            &#x27;&lt;/hh:refList&gt;&lt;hh:compatibleDocument targetProgram=&quot;HWP201X&quot;&gt;&lt;hh:layoutCompatibility/&gt;&lt;/hh:compatibleDocument&gt;&#x27;
+            &#x27;&lt;hh:docOption&gt;&lt;hh:linkinfo path=&quot;&quot; pageInherit=&quot;1&quot; footnoteInherit=&quot;0&quot;/&gt;&lt;/hh:docOption&gt;&lt;/hh:head&gt;&#x27;)
+
+
+W = 48190   # 본문 너비(A4, 좌우 여백 20mm)
+TID = [1000]
+
+
+def para(pp, cp, text=&quot;&quot;, inner=&quot;&quot;):
+    t = f&quot;&lt;hp:t&gt;{esc(text)}&lt;/hp:t&gt;&quot; if text else &quot;&quot;
+    return f&#x27;&lt;hp:p id=&quot;0&quot; paraPrIDRef=&quot;{ip[pp]}&quot; styleIDRef=&quot;0&quot; pageBreak=&quot;0&quot; columnBreak=&quot;0&quot; merged=&quot;0&quot;&gt;&lt;hp:run charPrIDRef=&quot;{ic[cp]}&quot;&gt;{inner}{t}&lt;/hp:run&gt;&lt;/hp:p&gt;&#x27;
+
+
+def table(rows, widths, styles, frame=&quot;none&quot;, h=1600, pad=420):
+    &quot;&quot;&quot;rows: [[(글, 글자, 문단, 테두리), …], …]  widths: 칸 너비(합 = 표 너비)&quot;&quot;&quot;
+    TID[0] += 1
+    out = &quot;&quot;
+    for r, row in enumerate(rows):
+        out += &quot;&lt;hp:tr&gt;&quot;
+        for c, (txt, cp, pp, bf) in enumerate(row):
+            ps = &quot;&quot;.join(para(pp, cp, ln) for ln in str(txt).split(&quot;\n&quot;))
+            out += (f&#x27;&lt;hp:tc name=&quot;&quot; header=&quot;{1 if r == 0 and styles == &quot;grid&quot; else 0}&quot; hasMargin=&quot;1&quot; protect=&quot;0&quot; editable=&quot;0&quot; dirty=&quot;0&quot; borderFillIDRef=&quot;{ib[bf]}&quot;&gt;&#x27;
+                    &#x27;&lt;hp:subList id=&quot;&quot; textDirection=&quot;HORIZONTAL&quot; lineWrap=&quot;BREAK&quot; vertAlign=&quot;CENTER&quot; linkListIDRef=&quot;0&quot; linkListNextIDRef=&quot;0&quot; textWidth=&quot;0&quot; textHeight=&quot;0&quot; hasTextRef=&quot;0&quot; hasNumRef=&quot;0&quot;&gt;&#x27;
+                    f&#x27;{ps}&lt;/hp:subList&gt;&lt;hp:cellAddr colAddr=&quot;{c}&quot; rowAddr=&quot;{r}&quot;/&gt;&lt;hp:cellSpan colSpan=&quot;1&quot; rowSpan=&quot;1&quot;/&gt;&#x27;
+                    f&#x27;&lt;hp:cellSz width=&quot;{widths[c]}&quot; height=&quot;{h}&quot;/&gt;&lt;hp:cellMargin left=&quot;340&quot; right=&quot;340&quot; top=&quot;{pad}&quot; bottom=&quot;{pad}&quot;/&gt;&lt;/hp:tc&gt;&#x27;)
+        out += &quot;&lt;/hp:tr&gt;&quot;
+    tw = sum(widths)
+    return (f&#x27;&lt;hp:tbl id=&quot;{TID[0]}&quot; zOrder=&quot;0&quot; numberingType=&quot;TABLE&quot; textWrap=&quot;TOP_AND_BOTTOM&quot; textFlow=&quot;BOTH_SIDES&quot; lock=&quot;0&quot; dropcapstyle=&quot;None&quot; pageBreak=&quot;CELL&quot; &#x27;
+            f&#x27;repeatHeader=&quot;1&quot; rowCnt=&quot;{len(rows)}&quot; colCnt=&quot;{len(rows[0])}&quot; cellSpacing=&quot;0&quot; borderFillIDRef=&quot;{ib[frame]}&quot; noAdjust=&quot;0&quot;&gt;&#x27;
+            f&#x27;&lt;hp:sz width=&quot;{tw}&quot; widthRelTo=&quot;ABSOLUTE&quot; height=&quot;{h * len(rows)}&quot; heightRelTo=&quot;ABSOLUTE&quot; protect=&quot;0&quot;/&gt;&#x27;
+            &#x27;&lt;hp:pos treatAsChar=&quot;1&quot; affectLSpacing=&quot;0&quot; flowWithText=&quot;1&quot; allowOverlap=&quot;0&quot; holdAnchorAndSO=&quot;0&quot; vertRelTo=&quot;PARA&quot; horzRelTo=&quot;PARA&quot; vertAlign=&quot;TOP&quot; horzAlign=&quot;LEFT&quot; vertOffset=&quot;0&quot; horzOffset=&quot;0&quot;/&gt;&#x27;
+            &#x27;&lt;hp:outMargin left=&quot;0&quot; right=&quot;0&quot; top=&quot;0&quot; bottom=&quot;0&quot;/&gt;&lt;hp:inMargin left=&quot;283&quot; right=&quot;283&quot; top=&quot;200&quot; bottom=&quot;200&quot;/&gt;&#x27;
+            f&quot;{out}&lt;/hp:tbl&gt;&quot;)
+
+
+def vis(s):
+    return sum(0.55 if ord(ch) &lt; 0x2000 else 1 for ch in s)
+
+
+def body(md):
+    meta, out, ch, sc, chname, atts = {}, [], 0, 0, &quot;&quot;, []
+    lines = md.strip().split(&quot;\n&quot;)
+    i = 0
+    while i &lt; len(lines):
+        raw = lines[i]; s = re.sub(r&quot;\*\*(.+?)\*\*&quot;, r&quot;\1&quot;, raw.strip()); i += 1
+        if not s or s.startswith(chr(96) * 3) or s == &quot;---&quot;:
+            continue
+        m = re.match(r&quot;^(제목|부서)\s*[:：]\s*(.+)$&quot;, s)
+        if m:
+            meta[m.group(1)] = m.group(2); continue
+        m = re.match(r&quot;^붙임\s*[:：]?\s*(.+)$&quot;, s)
+        if m:
+            for a in m.group(1).split(&quot;&lt;br&gt;&quot;):
+                a = re.sub(r&quot;^\d{1,2}[.)]\s*&quot;, &quot;&quot;, a.strip()).rstrip(&quot;. &quot;)
+                if a:
+                    atts.append(a)
+            continue
+        if s.startswith(&quot;|&quot;):
+            rows = [s]
+            while i &lt; len(lines):
+                k = i
+                while k &lt; len(lines) and not lines[k].strip():
+                    k += 1
+                if k &lt; len(lines) and lines[k].strip().startswith(&quot;|&quot;):
+                    rows.append(lines[k].strip()); i = k + 1
+                else:
+                    break
+            rows = [[c.strip().replace(&quot;&lt;br&gt;&quot;, &quot;\n&quot;) for c in r.strip(&quot;|&quot;).split(&quot;|&quot;)] for r in rows if not re.fullmatch(r&quot;\|?[\s:\-|]+\|?&quot;, r)]
+            n = max(map(len, rows)); rows = [r + [&quot;&quot;] * (n - len(r)) for r in rows]
+            ww = [min(max(vis(rows[0][j]) + 1.5, min(max(vis(x) for r in rows for x in r[j].split(&quot;\n&quot;)), 8) + 2.5, max(vis(x) for r in rows for x in r[j].split(&quot;\n&quot;)) * 0.6), 22) for j in range(n)]
+            wid = [int(W * w / sum(ww)) for w in ww]
+            money = any(re.search(&quot;금액|단가|수량&quot;, c) for c in rows[0])
+            longlast = any(len(r[-1]) &gt; 18 for r in rows[1:])
+            cells = [[(x, &quot;th&quot;, &quot;cellc&quot;, &quot;head&quot;) for x in rows[0]]] + [
+                [(x, &quot;td&quot;, &quot;celll&quot; if j == n - 1 and (money or longlast) else &quot;cellc&quot;, &quot;cell&quot;) for j, x in enumerate(r)] for r in rows[1:]]
+            out.append(para(&quot;tbl&quot;, &quot;td&quot;, inner=table(cells, wid, &quot;grid&quot;, &quot;none&quot;, 2300)))
+            continue
+        m = re.match(r&quot;^(#{1,6})\s*(?:[ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩ]+\.?|\d+\.)?\s*(.+)$&quot;, s)
+        if m and len(m.group(1)) == 1:
+            ch += 1; sc = 0; chname = m.group(2)
+            nm = &quot; &quot;.join(chname) if len(chname) &lt;= 3 and &quot; &quot; not in chname else chname
+            out.append(para(&quot;box&quot;, &quot;body&quot;, inner=table([[(&quot;ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩ&quot;[ch - 1], &quot;chno&quot;, &quot;cellc&quot;, &quot;chno&quot;), (&quot; &quot; + nm, &quot;chnm&quot;, &quot;celll&quot;, &quot;chnm&quot;)]], [3200, W - 3200], &quot;box&quot;, &quot;none&quot;, 2900, 200)))
+            continue
+        if m:
+            sc += 1
+            out.append(para(&quot;box&quot;, &quot;body&quot;, inner=table([[(str(sc), &quot;scno&quot;, &quot;cellc&quot;, &quot;scno&quot;), (&quot; &quot; + m.group(2), &quot;scnm&quot;, &quot;celll&quot;, &quot;scnm&quot;)]], [2600, 20000], &quot;box&quot;, &quot;none&quot;, 2300, 150)))
+            continue
+        ind = len(raw) - len(raw.lstrip())
+        if s.startswith(&quot;※&quot;):
+            out.append(para(&quot;note&quot;, &quot;note&quot;, &quot;※ &quot; + s.lstrip(&quot;※ &quot;).strip())); continue
+        m = re.match(r&quot;^(?:[-*•◦❍○]|\d+[.)])\s*(.+)$&quot;, s)
+        txt = m.group(1) if m else s
+        if ind &gt;= 2:
+            out.append(para(&quot;sub&quot;, &quot;body&quot;, &quot;- &quot; + txt))
+        elif sc == 0 and re.search(&quot;목\\s*적|기대\\s*효과|추진\\s*배경|필요성&quot;, chname):
+            out.append(para(&quot;big&quot;, &quot;body&quot;, &quot;❍ &quot; + txt))
+        else:
+            out.append(para(&quot;item&quot;, &quot;body&quot;, &quot;◦ &quot; + txt))
+    head = [para(&quot;center&quot;, &quot;title&quot;, inner=table([[(meta.get(&quot;제목&quot;, &quot;○○ 계획(안)&quot;), &quot;title&quot;, &quot;cellc&quot;, &quot;title&quot;)]], [W], &quot;box&quot;, &quot;none&quot;, 3600, 300)),
+            para(&quot;right&quot;, &quot;org&quot;, meta.get(&quot;부서&quot;, &quot;○○중학교 ○○부&quot;))]
+    if atts:
+        out.append(para(&quot;gap&quot;, &quot;gap&quot;))
+        if len(atts) == 1:
+            out.append(para(&quot;body&quot;, &quot;att&quot;, &quot;붙임  &quot; + atts[0] + &quot;.  끝.&quot;))
+        for k, a in enumerate(atts if len(atts) &gt; 1 else [], 1):
+            out.append(para(&quot;body&quot;, &quot;att&quot;, (&quot;붙임  &quot; if k == 1 else &quot;\u3000\u3000  &quot;) + f&quot;{k}. {a}.&quot; + (&quot;  끝.&quot; if k == len(atts) else &quot;&quot;)))
+    elif out and not re.search(r&quot;가정\s*통신문|안내문|회\s*의\s*록|협\s*의\s*록|보\s*도\s*자\s*료&quot;, meta.get(&quot;제목&quot;, &quot;&quot;)):
+        out[-1] = out[-1].replace(&quot;&lt;/hp:t&gt;&lt;/hp:run&gt;&lt;/hp:p&gt;&quot;, &quot;  끝.&lt;/hp:t&gt;&lt;/hp:run&gt;&lt;/hp:p&gt;&quot;)
+    return head + out
+
+
+SEC = (&#x27;&lt;hp:secPr id=&quot;&quot; textDirection=&quot;HORIZONTAL&quot; spaceColumns=&quot;1134&quot; tabStop=&quot;8000&quot; tabStopVal=&quot;4000&quot; tabStopUnit=&quot;HWPUNIT&quot; outlineShapeIDRef=&quot;0&quot; memoShapeIDRef=&quot;0&quot; textVerticalWidthHead=&quot;0&quot; masterPageCnt=&quot;0&quot;&gt;&#x27;
+       &#x27;&lt;hp:grid lineGrid=&quot;0&quot; charGrid=&quot;0&quot; wonggojiFormat=&quot;0&quot;/&gt;&lt;hp:startNum pageStartsOn=&quot;BOTH&quot; page=&quot;0&quot; pic=&quot;0&quot; tbl=&quot;0&quot; equation=&quot;0&quot;/&gt;&#x27;
+       &#x27;&lt;hp:visibility hideFirstHeader=&quot;0&quot; hideFirstFooter=&quot;0&quot; hideFirstMasterPage=&quot;0&quot; border=&quot;SHOW_ALL&quot; fill=&quot;SHOW_ALL&quot; hideFirstPageNum=&quot;0&quot; hideFirstEmptyLine=&quot;0&quot; showLineNumber=&quot;0&quot;/&gt;&#x27;
+       &#x27;&lt;hp:lineNumberShape restartType=&quot;0&quot; countBy=&quot;0&quot; distance=&quot;0&quot; startNumber=&quot;0&quot;/&gt;&#x27;
+       &#x27;&lt;hp:pagePr landscape=&quot;WIDELY&quot; width=&quot;59528&quot; height=&quot;84188&quot; gutterType=&quot;LEFT_ONLY&quot;&gt;&lt;hp:margin header=&quot;2835&quot; footer=&quot;2835&quot; gutter=&quot;0&quot; left=&quot;5669&quot; right=&quot;5669&quot; top=&quot;4252&quot; bottom=&quot;4252&quot;/&gt;&lt;/hp:pagePr&gt;&#x27;
+       &#x27;&lt;/hp:secPr&gt;&lt;hp:ctrl&gt;&lt;hp:colPr id=&quot;&quot; type=&quot;NEWSPAPER&quot; layout=&quot;LEFT&quot; colCount=&quot;1&quot; sameSz=&quot;1&quot; sameGap=&quot;0&quot;/&gt;&lt;/hp:ctrl&gt;&#x27;
+       &#x27;&lt;hp:ctrl&gt;&lt;hp:pageNum pos=&quot;BOTTOM_CENTER&quot; formatType=&quot;DIGIT&quot; sideChar=&quot;-&quot;/&gt;&lt;/hp:ctrl&gt;&#x27;)
+
+
+def build(md, out):
+    ps = body(md)
+    ps[0] = ps[0].replace(&#x27;&lt;hp:run charPrIDRef&#x27;, &#x27;&lt;hp:run charPrIDRef=&quot;0&quot;&gt;&#x27; + SEC + &#x27;&lt;/hp:run&gt;&lt;hp:run charPrIDRef&#x27;, 1)
+    sec = f&#x27;&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; standalone=&quot;yes&quot; ?&gt;&lt;hs:sec {NS}&gt;&#x27; + &quot;&quot;.join(ps) + &quot;&lt;/hs:sec&gt;&quot;
+    X = &#x27;&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; standalone=&quot;yes&quot; ?&gt;&#x27;
+    files = [(&quot;mimetype&quot;, &quot;application/hwp+zip&quot;),
+             (&quot;version.xml&quot;, X + &#x27;&lt;hv:HCFVersion xmlns:hv=&quot;http://www.hancom.co.kr/hwpml/2011/version&quot; tagetApplication=&quot;WORDPROCESSOR&quot; major=&quot;5&quot; minor=&quot;1&quot; micro=&quot;1&quot; buildNumber=&quot;0&quot; os=&quot;1&quot; xmlVersion=&quot;1.5&quot; application=&quot;Hancom Office Hangul&quot; appVersion=&quot;12, 0, 0, 0&quot;/&gt;&#x27;),
+             (&quot;Contents/header.xml&quot;, header()), (&quot;Contents/section0.xml&quot;, sec),
+             (&quot;Contents/content.hpf&quot;, X + &#x27;&lt;opf:package xmlns:opf=&quot;http://www.idpf.org/2007/opf/&quot; version=&quot;&quot; unique-identifier=&quot;&quot; id=&quot;&quot;&gt;&lt;opf:metadata&gt;&lt;opf:language&gt;ko&lt;/opf:language&gt;&lt;/opf:metadata&gt;&lt;opf:manifest&gt;&#x27;
+              &#x27;&lt;opf:item id=&quot;header&quot; href=&quot;Contents/header.xml&quot; media-type=&quot;application/xml&quot;/&gt;&lt;opf:item id=&quot;section0&quot; href=&quot;Contents/section0.xml&quot; media-type=&quot;application/xml&quot;/&gt;&lt;/opf:manifest&gt;&#x27;
+              &#x27;&lt;opf:spine&gt;&lt;opf:itemref idref=&quot;header&quot; linear=&quot;yes&quot;/&gt;&lt;opf:itemref idref=&quot;section0&quot; linear=&quot;yes&quot;/&gt;&lt;/opf:spine&gt;&lt;/opf:package&gt;&#x27;),
+             (&quot;META-INF/container.xml&quot;, X + &#x27;&lt;ocf:container xmlns:ocf=&quot;urn:oasis:names:tc:opendocument:xmlns:container&quot;&gt;&lt;ocf:rootfiles&gt;&lt;ocf:rootfile full-path=&quot;Contents/content.hpf&quot; media-type=&quot;application/hwpml-package+xml&quot;/&gt;&lt;/ocf:rootfiles&gt;&lt;/ocf:container&gt;&#x27;),
+             (&quot;META-INF/manifest.xml&quot;, X + &#x27;&lt;odf:manifest xmlns:odf=&quot;urn:oasis:names:tc:opendocument:xmlns:manifest:1.0&quot;/&gt;&#x27;)]
+    with zipfile.ZipFile(out, &quot;w&quot;) as z:
+        for name, data in files:
+            z.writestr(zipfile.ZipInfo(name), data, zipfile.ZIP_STORED if name == &quot;mimetype&quot; else zipfile.ZIP_DEFLATED)
+    return out
+
+m_t = re.search(r&quot;^제목\s*[:：]\s*(.+)$&quot;, MD, re.M)
+fname = re.sub(r&quot;[\\/:*?\&quot;&lt;&gt;|]&quot;, &quot; &quot;, (m_t.group(1) if m_t else &quot;공문서&quot;).strip())[:40].strip() + &quot;.hwpx&quot;
+print(&quot;만듦:&quot;, build(MD, fname))
+</code></pre>
+      <p>내 학교 양식(.hwpx)으로 바꾸거나 브라우저에서 편집하려면: <a href="https://paper.5e.ai.kr/preview/make/">https://paper.5e.ai.kr/preview/make/</a> (전체 지침: <a href="https://paper.5e.ai.kr/ai.txt">https://paper.5e.ai.kr/ai.txt</a>)</p>
     </article>
   </main>
   <div class="cta" id="cta">
